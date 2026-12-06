@@ -19,4 +19,7 @@ public class ModModelLayers {
             new ResourceLocation(NeoPrism.MOD_ID, "shard_lizard_tail_spike_layer"), "main");
     public static final ModelLayerLocation SHARD_LIZARD_COMMANDER_LAYER = new ModelLayerLocation(
             new ResourceLocation(NeoPrism.MOD_ID, "shard_lizard_commander_layer"), "main");
+    public static final ModelLayerLocation SHARD_LIZARD_KING_LAYER = new ModelLayerLocation(
+            new ResourceLocation(NeoPrism.MOD_ID, "shard_lizard_king_layer"), "main"
+    );
 }
