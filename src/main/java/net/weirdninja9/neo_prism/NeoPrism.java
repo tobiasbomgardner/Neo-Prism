@@ -17,6 +17,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.weirdninja9.neo_prism.config.ModConfigHandler;
+import net.weirdninja9.neo_prism.entity.client.renders.projectiles.ShardLizardTailSpikeRenderer;
 import net.weirdninja9.neo_prism.init.*;
 import net.weirdninja9.neo_prism.entity.client.renders.effect_renders.FallingBlockRenderer;
 import net.weirdninja9.neo_prism.entity.client.renders.mobs.*;
@@ -62,13 +63,13 @@ public class NeoPrism {
     private void onModConfigInit(final ModConfigEvent event) {
         ModConfig config = event.getConfig();
         if (config.getSpec() == ModConfigHandler.COMMON_SPEC) {
-            ModConfigHandler.Common.Item.Prismatic.ToolsAndWeapons item = ModConfigHandler.COMMON.items.prismatic.toolsAndWeapons;
-            updateItem(item.prismLighter);
+            ModConfigHandler.Common.Item item = ModConfigHandler.COMMON.items;
+            updateItem(item);
         }
     }
 
-    private void updateItem(ModConfigHandler.Common.Item.Prismatic.ToolsAndWeapons.PrismLighter itemConfig) {
-        itemConfig.durability = itemConfig.maxDurability.get();
+    private void updateItem(ModConfigHandler.Common.Item itemConfig) {
+        itemConfig.pLDurability = itemConfig.pLMaxDurability.get();
     }
 
     @Mod.EventBusSubscriber(modid = MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)

@@ -23,8 +23,8 @@ public class LizardTailSpikeItem extends Item {
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ARROW_SHOOT, SoundSource.NEUTRAL, 0.5F, 0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F));
         if (!level.isClientSide) {
             ShardLizardTailSpike spike = new ShardLizardTailSpike(level, player);
-            spike.setVariant(ModConfigHandler.COMMON.items.lizard.toolsAndWeapons.lizardTailSpike.thrownProjectileVariant.get());
-            spike.setBaseDamage(ModConfigHandler.COMMON.items.lizard.toolsAndWeapons.lizardTailSpike.thrownProjectileBaseDamage.get());
+            spike.setVariant(ModConfigHandler.COMMON.items.lTSThrownProjectileVariant.get());
+            spike.setBaseDamage(ModConfigHandler.COMMON.items.lTSThrownProjectileBaseDamage.get());
             spike.setOwner(player);
             spike.setPickup(true);
             spike.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 2.0F, 1.0F);
@@ -32,7 +32,7 @@ public class LizardTailSpikeItem extends Item {
         }
 
         player.awardStat(Stats.ITEM_USED.get(this));
-        if (ModConfigHandler.COMMON.items.lizard.toolsAndWeapons.lizardTailSpike.isSpikeConsumedOnUse.get() == true) {
+        if (ModConfigHandler.COMMON.items.lTSIsSpikeConsumedOnUse.get() == true) {
             if (!player.getAbilities().instabuild) {
                 itemInHand.shrink(1);
             }

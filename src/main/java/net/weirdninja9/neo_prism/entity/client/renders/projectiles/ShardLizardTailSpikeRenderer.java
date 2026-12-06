@@ -1,4 +1,4 @@
-package net.weirdninja9.neo_prism.entity.client.renders.mobs;
+package net.weirdninja9.neo_prism.entity.client.renders.projectiles;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -12,7 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.weirdninja9.neo_prism.NeoPrism;
 import net.weirdninja9.neo_prism.entity.client.ModModelLayers;
-import net.weirdninja9.neo_prism.entity.client.models.mobs.ShardLizardTailSpikeModel;
+import net.weirdninja9.neo_prism.entity.client.models.projectiles.ShardLizardTailSpikeModel;
 import net.weirdninja9.neo_prism.entity.entities.projectiles.ShardLizardTailSpike;
 
 public class ShardLizardTailSpikeRenderer extends EntityRenderer<ShardLizardTailSpike> {

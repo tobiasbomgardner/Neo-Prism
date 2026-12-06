@@ -570,6 +570,11 @@ public class SLCommanderAttackGoal extends Goal {
                 if (animTick % 5 == 0) {
                     float fireDmg = (float) (4.0f * commander.getCombatConfig().spitFireDamageMultiplier.get() * soulDamageMult);
                     victim.hurt(ModDamageTypes.customFireDamage(serverLevel, commander), fireDmg);
+                    if (!isSoulPhase) {
+                        victim.addEffect(new MobEffectInstance(ModEffects.FIRE_WEAKNESS.get(), 80));
+                    } else {
+                        victim.addEffect(new MobEffectInstance(ModEffects.FIRE_WEAKNESS.get(), 40));
+                    }
                 }
             }
         }
@@ -681,6 +686,11 @@ public class SLCommanderAttackGoal extends Goal {
             for (LivingEntity victim : victims) {
                 victim.setSecondsOnFire(5);
                 victim.hurt(ModDamageTypes.vengeanceDamage(serverLevel, commander), dmg);
+                if (!commander.isSoulFirePhase()) {
+                    victim.addEffect(new MobEffectInstance(ModEffects.FIRE_WEAKNESS.get(), 80));
+                } else {
+                    victim.addEffect(new MobEffectInstance(ModEffects.FIRE_WEAKNESS.get(), 40));
+                }
             }
 
             commander.clearVengeanceTracking();
@@ -793,13 +803,5 @@ public class SLCommanderAttackGoal extends Goal {
                 );
             }
         }
-    }
-
-    private int countNearbyShardLizards() {
-        return commander.level().getEntitiesOfClass(
-                LivingEntity.class,
-                commander.getBoundingBox().inflate(32.0d),
-                e -> e != commander && e.isAlive() && e instanceof IShardLizard
-        ).size();
     }
 }

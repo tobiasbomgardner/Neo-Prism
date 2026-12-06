@@ -36,7 +36,7 @@ public class ModItems {
     private static final List<String> NONCOLOR_ITEMS_WIP = List.of(
             "raw_lizard_meat","cooked_lizard_meat","lizard_scale","lizard_scale_helmet",
             "lizard_scale_chestplate","lizard_scale_leggings","lizard_scale_boots","lizard_tail_thwacker",
-            "lizard_teeth","lizard_claw","lizard_tail_part"
+            "lizard_teeth","lizard_claw","lizard_tail_part","corrupted_prisma_core_shard","corrupted_prisma_core"
     );
 
 
@@ -178,6 +178,8 @@ public class ModItems {
         ARMOR_TYPES.put("lizard_scale_boots", ArmorItem.Type.BOOTS);
     }
     private static void maxStackSize() {
+        MAX_STACK_SIZE.put("corrupted_prisma_core_shard", 64);
+        MAX_STACK_SIZE.put("corrupted_prisma_core", 1);
         MAX_STACK_SIZE.put("bread", 64);
         MAX_STACK_SIZE.put("raw_lizard_meat", 64);
         MAX_STACK_SIZE.put("cooked_lizard_meat", 64);
@@ -265,9 +267,11 @@ public class ModItems {
         INT_ATTACK_DAMAGE_MODIFIERS.put("sword", 5);
         INT_ATTACK_DAMAGE_MODIFIERS.put("pickaxe", 3);
         INT_ATTACK_DAMAGE_MODIFIERS.put("hoe", -5);
-        INT_ATTACK_DAMAGE_MODIFIERS.put("lizard_tail_thwacker", 5);
+        INT_ATTACK_DAMAGE_MODIFIERS.put("lizard_tail_thwacker", 3);
     }
     private static void itemRarities() {
+        ITEM_RARITIES.put("corrupted_prisma_core_shard", Rarity.RARE);
+        ITEM_RARITIES.put("corrupted_prisma_core", Rarity.RARE);
         ITEM_RARITIES.put("prismatic_gem", Rarity.EPIC);
         ITEM_RARITIES.put("bread", Rarity.COMMON);
         ITEM_RARITIES.put("raw_lizard_meat", Rarity.COMMON);

@@ -22,7 +22,7 @@ import net.weirdninja9.neo_prism.config.ModConfigHandler;
 
 public class PrismLighterItem extends Item {
     public PrismLighterItem(Properties properties) {
-        super(properties.durability(ModConfigHandler.COMMON.items.prismatic.toolsAndWeapons.prismLighter.durability));
+        super(properties.durability(ModConfigHandler.COMMON.items.pLDurability));
     }
 
     @Override

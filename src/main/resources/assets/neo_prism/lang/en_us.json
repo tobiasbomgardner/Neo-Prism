@@ -156,6 +156,8 @@
   "item.neo_prism.lizard_scale_leggings": "Lizard Scale Leggings",
   "item.neo_prism.lizard_scale_boots": "Lizard Scale Boots",
   "item.neo_prism.ancient_repstone_key": "Ancient Repstone Key",
+  "item.neo_prism.corrupted_prisma_core_shard": "Corrupted Prisma Core Shard",
+  "item.neo_prism.corrupted_prisma_core": "Corrupted Prisma Core",
 
 
   "_COMMENT": "BLOCKS",
@@ -244,6 +246,10 @@
 
   "_COMMENT": "EFFECTS",
   "effect.neo_prism.paralysis": "Paralyzed",
+  "effect.neo_prism.fire_weakness": "Fire Weakness",
+
+  "_COMMENT": "TOOLTIPS",
+  "tooltip.neo_prism.ancient_repstone_key": "Unlocks the Ancient Repstone Door Of Kings",
 
   "_COMMENT": "CREATIVE TABS",
   "neo_prism.creativetabs.neo_prism_complete": "Neo Prism",
@@ -364,10 +370,10 @@
   "config.neo_prism.dTWhenBroken": "Show DT When Broken",
 
   "_COMMENT": "COMMON",
-  "config.neo_prism.ItemLizaToAnWeapLizTSpiConsumedOnUse": "Consumed On Use",
-  "config.neo_prism.ItemLizaToAnWeapLizTSpiThrownVariant": "Thrown Variant",
-  "config.neo_prism.ItemLizaToAnWeapLizTSpiThrownBaseDamage": "Thrown Base Damage",
-  "config.neo_prism.ItemPrisToAnWeapPrisLightPrismLighterDurability": "Prism Lighter Durability",
+  "config.neo_prism.ItemLTSConsumedOnUse": "Consumed On Use",
+  "config.neo_prism.ItemLTSThrownVariant": "Thrown Variant",
+  "config.neo_prism.ItemLTSThrownBaseDamage": "Thrown Base Damage",
+  "config.neo_prism.ItemPrismLighterDurability": "Prism Lighter Durability",
 
   "config.neo_prism.BloAncRepDoOfKsRequiresKey": "Ancient Repstone Door Of Kings Requires Key",
 

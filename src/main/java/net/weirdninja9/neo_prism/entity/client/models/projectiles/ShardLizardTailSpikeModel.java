@@ -1,4 +1,4 @@
-package net.weirdninja9.neo_prism.entity.client.models.mobs;
+package net.weirdninja9.neo_prism.entity.client.models.projectiles;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;

@@ -47,7 +47,7 @@ public class ModEntities {
     //effects
     public static final RegistryObject<EntityType<CameraShakeEntity>> CAMERA_SHAKE_ENTITY =
             ENTITY_TYPES.register("camera_shake_entity", () -> EntityType.Builder.<CameraShakeEntity>of(CameraShakeEntity::new, MobCategory.MISC)
-                    .sized(1.0f, 1.0f).clientTrackingRange(64).setUpdateInterval(1).build("camera_shake_entity"));
+                    .sized(0.0f, 0.0f).clientTrackingRange(64).setUpdateInterval(1).build("camera_shake_entity"));
     public static final RegistryObject<EntityType<FallingBlockEntity>> FALLING_BLOCK_ENTITY =
             ENTITY_TYPES.register("falling_block_entity", () -> EntityType.Builder.<FallingBlockEntity>of(FallingBlockEntity::new, MobCategory.MISC)
                     .sized(0.99f, 0.99f).build("falling_block_entity"));

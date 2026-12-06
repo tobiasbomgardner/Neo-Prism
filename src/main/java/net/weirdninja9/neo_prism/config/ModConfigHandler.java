@@ -44,78 +44,24 @@ public class ModConfigHandler {
         }
 
         public static class Item {
-            public final Lizard lizard;
-            public final Prismatic prismatic;
+            public final ForgeConfigSpec.BooleanValue lTSIsSpikeConsumedOnUse;
+            public final ForgeConfigSpec.IntValue lTSThrownProjectileVariant;
+            public final ForgeConfigSpec.DoubleValue lTSThrownProjectileBaseDamage;
+            public ForgeConfigSpec.IntValue pLMaxDurability;
+            public int pLDurability;
 
             public Item(final ForgeConfigSpec.Builder builder) {
                 builder.push("Items");
-                lizard = new Lizard(builder);
-                prismatic = new Prismatic(builder);
+                builder.push("LizardTailSpike");
+                lTSIsSpikeConsumedOnUse = ConfigUtils.booleanConfigOption(builder, getTranslationKey("ItemLTSConsumedOnUse"), "Consumed On Use", true, "Whether the Lizard Tail Spike is consumed on use.", "Allowed Values: true, false", "Default: true");
+                lTSThrownProjectileVariant = ConfigUtils.intConfigOption(builder, getTranslationKey("ItemLTSThrownVariant"), "Thrown Variant", 1, 0, 1, "The variant of the projectile thrown by the Lizard Tail Spike.", "Allowed Range: 0 ~ 1", "Default: 1");
+                lTSThrownProjectileBaseDamage = ConfigUtils.doubleConfigOption(builder, getTranslationKey("ItemLTSThrownBaseDamage"), "Thrown Base Damage", 5.0d, 0.0d, MAX_DOUBLE, "The base damage of the thrown projectile.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 5.0");
                 builder.pop();
-            }
-
-            public static class Lizard {
-                public final ToolsAndWeapons toolsAndWeapons;
-
-                public Lizard(final ForgeConfigSpec.Builder builder) {
-                    builder.push("Lizard");
-                    toolsAndWeapons = new ToolsAndWeapons(builder);
-                    builder.pop();
-                }
-
-                public static class ToolsAndWeapons {
-                    public final LizardTailSpike lizardTailSpike;
-
-                    public ToolsAndWeapons(final ForgeConfigSpec.Builder builder) {
-                        builder.push("ToolsAndWeapons");
-                        lizardTailSpike = new LizardTailSpike(builder);
-                        builder.pop();
-                    }
-                    public static class LizardTailSpike {
-                        public final ForgeConfigSpec.BooleanValue isSpikeConsumedOnUse;
-                        public final ForgeConfigSpec.IntValue thrownProjectileVariant;
-                        public final ForgeConfigSpec.DoubleValue thrownProjectileBaseDamage;
-
-                        public LizardTailSpike(final ForgeConfigSpec.Builder builder) {
-                            builder.push("LizardTailSpike");
-                            isSpikeConsumedOnUse = ConfigUtils.booleanConfigOption(builder, getTranslationKey("ItemLizaToAnWeapLizTSpiConsumedOnUse"), "Consumed On Use", true, "Whether the Lizard Tail Spike is consumed on use.", "Allowed Values: true, false", "Default: true");
-                            thrownProjectileVariant = ConfigUtils.intConfigOption(builder, getTranslationKey("ItemLizaToAnWeapLizTSpiThrownVariant"), "Thrown Variant", 1, 0, 1, "The variant of the projectile thrown by the Lizard Tail Spike.", "Allowed Range: 0 ~ 1", "Default: 1");
-                            thrownProjectileBaseDamage = ConfigUtils.doubleConfigOption(builder, getTranslationKey("ItemLizaToAnWeapLizTSpiThrownBaseDamage"), "Thrown Base Damage", 5.0d, 0.0d, MAX_DOUBLE, "The base damage of the thrown projectile.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 5.0");
-                            builder.pop();
-                        }
-                    }
-                }
-            }
-            public static class Prismatic {
-                public final ToolsAndWeapons toolsAndWeapons;
-
-                public Prismatic(final ForgeConfigSpec.Builder builder) {
-                    builder.push("Prismatic");
-                    toolsAndWeapons = new ToolsAndWeapons(builder);
-                    builder.pop();
-                }
-
-                public static class ToolsAndWeapons {
-                    public final PrismLighter prismLighter;
-
-                    public ToolsAndWeapons(final ForgeConfigSpec.Builder builder) {
-                        builder.push("ToolsAndWeapons");
-                        prismLighter = new PrismLighter(builder);
-                        builder.pop();
-                    }
-
-                    public static class PrismLighter {
-                        public ForgeConfigSpec.IntValue maxDurability;
-                        public int durability;
-
-                        public PrismLighter(final ForgeConfigSpec.Builder builder) {
-                            builder.push("PrismLighter");
-                            durability = 0;
-                            maxDurability = ConfigUtils.intConfigOption(builder, getTranslationKey("ItemPrisToAnWeapPrisLightPrismLighterDurability"), "Prism Lighter Durability", 150, 1, MAX_INT, "The max durability of the Prism Lighter (Requires Restart).", "Allowed Range 0.0 ~ " + MAX_INT, "Default: 150");
-                            builder.pop();
-                        }
-                    }
-                }
+                builder.push("PrismLighter");
+                pLDurability = 0;
+                pLMaxDurability = ConfigUtils.intConfigOption(builder, getTranslationKey("ItemPrismLighterDurability"), "Prism Lighter Durability", 150, 1, MAX_INT, "The max durability of the Prism Lighter. Requires restart!", "Allowed Range 0.0 ~ " + MAX_INT, "Default: 150");
+                builder.pop();
+                builder.pop();
             }
         }
 //        public static class Block {
