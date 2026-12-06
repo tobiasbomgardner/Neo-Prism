@@ -7,7 +7,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.weirdninja9.neo_prism.NeoPrism;
-import net.weirdninja9.neo_prism.PrismColor;
+import net.weirdninja9.neo_prism.item.PrismColor;
 import net.weirdninja9.neo_prism.item.*;
 import net.weirdninja9.neo_prism.item.custom.*;
 

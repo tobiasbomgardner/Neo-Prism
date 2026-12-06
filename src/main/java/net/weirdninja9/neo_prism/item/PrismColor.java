@@ -1,4 +1,4 @@
-package net.weirdninja9.neo_prism;
+package net.weirdninja9.neo_prism.item;
 
 public enum PrismColor {
     RED,
