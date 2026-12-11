@@ -20,28 +20,28 @@ public class ModRecipeProvider extends RecipeProvider implements IConditionBuild
 
     @Override
     protected void buildRecipes(Consumer<FinishedRecipe> pWriter) {
-        //oreBlasting(pWriter, PRISM_SMELTABLES, RecipeCategory.MISC, ModItems.ALL.get("").get(), 0.25f, 100, "prism");
-        //oreSmelting(pWriter, PRISM_SMELTABLES, RecipeCategory.MISC, ModItems.ALL.get("").get(), 0.25f, 200, "prism");
+        //oreBlasting(pWriter, PRISM_SMELTABLES, RecipeCategory.MISC, NeoPrismItems.ALL.get("").get(), 0.25f, 100, "prism");
+        //oreSmelting(pWriter, PRISM_SMELTABLES, RecipeCategory.MISC, NeoPrismItems.ALL.get("").get(), 0.25f, 200, "prism");
 
-//        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.ALL.get("red_hay_bale").get())
+//        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, NeoPrismBlocks.ALL.get("red_hay_bale").get())
 //                .pattern("###")
 //                .pattern("###")
 //                .pattern("###")
-//                .define('#', ModItems.ALL.get("red_wheat").get())
-//                .unlockedBy(getHasName(ModItems.ALL.get("red_wheat").get()),
-//                        has(ModItems.ALL.get("red_wheat").get()))
+//                .define('#', NeoPrismItems.ALL.get("red_wheat").get())
+//                .unlockedBy(getHasName(NeoPrismItems.ALL.get("red_wheat").get()),
+//                        has(NeoPrismItems.ALL.get("red_wheat").get()))
 //                .save(pWriter);
 
 
-//        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.ALL.get("red_wheat").get(), 9)
-//                .requires(ModBlocks.ALL.get("red_hay_bale").get())
-//                .unlockedBy(getHasName(ModBlocks.ALL.get("red_hay_bale").get()),
-//                        has(ModBlocks.ALL.get("red_hay_bale").get()))
+//        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, NeoPrismItems.ALL.get("red_wheat").get(), 9)
+//                .requires(NeoPrismBlocks.ALL.get("red_hay_bale").get())
+//                .unlockedBy(getHasName(NeoPrismBlocks.ALL.get("red_hay_bale").get()),
+//                        has(NeoPrismBlocks.ALL.get("red_hay_bale").get()))
 //                .save(pWriter);
 
 //        anySmithing(pWriter, Items.NETHERITE_SWORD, RecipeCategory.MISC,
-//                ModItems.ALL.get("prismatic_sword").get(), ModItems.ALL.get("prismatic_upgrade_template").get(),
-//                ModItems.ALL.get("prismatic_gem").get());
+//                NeoPrismItems.ALL.get("prismatic_sword").get(), NeoPrismItems.ALL.get("prismatic_upgrade_template").get(),
+//                NeoPrismItems.ALL.get("prismatic_gem").get());
     }
 
     protected static void oreSmelting(Consumer<FinishedRecipe> pFinishedRecipeConsumer, List<ItemLike> pIngredients,

@@ -12,7 +12,8 @@ import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguratio
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 import net.weirdninja9.neo_prism.NeoPrism;
-import net.weirdninja9.neo_prism.init.ModBlocks;
+import net.weirdninja9.neo_prism.init.NeoPrismBlocks;
+
 import java.util.List;
 
 public class ModConfiguredFeatures {
@@ -31,40 +32,40 @@ public class ModConfiguredFeatures {
         RuleTest deepslateReplaceable = new TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES);
 
         List<OreConfiguration.TargetBlockState> redOverworldSSOres = List.of(
-                OreConfiguration.target(stoneReplaceable, ModBlocks.ALL.get("red_shattered_shard_ore").get().defaultBlockState()),
-                OreConfiguration.target(deepslateReplaceable, ModBlocks.ALL.get("red_shattered_shard_deepslate_ore").get().defaultBlockState())
+                OreConfiguration.target(stoneReplaceable, NeoPrismBlocks.ALL.get("red_shattered_shard_ore").get().defaultBlockState()),
+                OreConfiguration.target(deepslateReplaceable, NeoPrismBlocks.ALL.get("red_shattered_shard_deepslate_ore").get().defaultBlockState())
         );
         List<OreConfiguration.TargetBlockState> orangeOverworldSSOres = List.of(
-                OreConfiguration.target(stoneReplaceable, ModBlocks.ALL.get("orange_shattered_shard_ore").get().defaultBlockState()),
-                OreConfiguration.target(deepslateReplaceable, ModBlocks.ALL.get("orange_shattered_shard_deepslate_ore").get().defaultBlockState())
+                OreConfiguration.target(stoneReplaceable, NeoPrismBlocks.ALL.get("orange_shattered_shard_ore").get().defaultBlockState()),
+                OreConfiguration.target(deepslateReplaceable, NeoPrismBlocks.ALL.get("orange_shattered_shard_deepslate_ore").get().defaultBlockState())
         );
         List<OreConfiguration.TargetBlockState> yellowOverworldSSOres = List.of(
-                OreConfiguration.target(stoneReplaceable, ModBlocks.ALL.get("yellow_shattered_shard_ore").get().defaultBlockState()),
-                OreConfiguration.target(deepslateReplaceable, ModBlocks.ALL.get("yellow_shattered_shard_deepslate_ore").get().defaultBlockState())
+                OreConfiguration.target(stoneReplaceable, NeoPrismBlocks.ALL.get("yellow_shattered_shard_ore").get().defaultBlockState()),
+                OreConfiguration.target(deepslateReplaceable, NeoPrismBlocks.ALL.get("yellow_shattered_shard_deepslate_ore").get().defaultBlockState())
         );
         List<OreConfiguration.TargetBlockState> greenOverworldSSOres = List.of(
-                OreConfiguration.target(stoneReplaceable, ModBlocks.ALL.get("green_shattered_shard_ore").get().defaultBlockState()),
-                OreConfiguration.target(deepslateReplaceable, ModBlocks.ALL.get("green_shattered_shard_deepslate_ore").get().defaultBlockState())
+                OreConfiguration.target(stoneReplaceable, NeoPrismBlocks.ALL.get("green_shattered_shard_ore").get().defaultBlockState()),
+                OreConfiguration.target(deepslateReplaceable, NeoPrismBlocks.ALL.get("green_shattered_shard_deepslate_ore").get().defaultBlockState())
         );
         List<OreConfiguration.TargetBlockState> blueOverworldSSOres = List.of(
-                OreConfiguration.target(stoneReplaceable, ModBlocks.ALL.get("blue_shattered_shard_ore").get().defaultBlockState()),
-                OreConfiguration.target(deepslateReplaceable, ModBlocks.ALL.get("blue_shattered_shard_deepslate_ore").get().defaultBlockState())
+                OreConfiguration.target(stoneReplaceable, NeoPrismBlocks.ALL.get("blue_shattered_shard_ore").get().defaultBlockState()),
+                OreConfiguration.target(deepslateReplaceable, NeoPrismBlocks.ALL.get("blue_shattered_shard_deepslate_ore").get().defaultBlockState())
         );
         List<OreConfiguration.TargetBlockState> cyanOverworldSSOres = List.of(
-                OreConfiguration.target(stoneReplaceable, ModBlocks.ALL.get("cyan_shattered_shard_ore").get().defaultBlockState()),
-                OreConfiguration.target(deepslateReplaceable, ModBlocks.ALL.get("cyan_shattered_shard_deepslate_ore").get().defaultBlockState())
+                OreConfiguration.target(stoneReplaceable, NeoPrismBlocks.ALL.get("cyan_shattered_shard_ore").get().defaultBlockState()),
+                OreConfiguration.target(deepslateReplaceable, NeoPrismBlocks.ALL.get("cyan_shattered_shard_deepslate_ore").get().defaultBlockState())
         );
         List<OreConfiguration.TargetBlockState> purpleOverworldSSOres = List.of(
-                OreConfiguration.target(stoneReplaceable, ModBlocks.ALL.get("purple_shattered_shard_ore").get().defaultBlockState()),
-                OreConfiguration.target(deepslateReplaceable, ModBlocks.ALL.get("purple_shattered_shard_deepslate_ore").get().defaultBlockState())
+                OreConfiguration.target(stoneReplaceable, NeoPrismBlocks.ALL.get("purple_shattered_shard_ore").get().defaultBlockState()),
+                OreConfiguration.target(deepslateReplaceable, NeoPrismBlocks.ALL.get("purple_shattered_shard_deepslate_ore").get().defaultBlockState())
         );
         List<OreConfiguration.TargetBlockState> pinkOverworldSSOres = List.of(
-                OreConfiguration.target(stoneReplaceable, ModBlocks.ALL.get("pink_shattered_shard_ore").get().defaultBlockState()),
-                OreConfiguration.target(deepslateReplaceable, ModBlocks.ALL.get("pink_shattered_shard_deepslate_ore").get().defaultBlockState())
+                OreConfiguration.target(stoneReplaceable, NeoPrismBlocks.ALL.get("pink_shattered_shard_ore").get().defaultBlockState()),
+                OreConfiguration.target(deepslateReplaceable, NeoPrismBlocks.ALL.get("pink_shattered_shard_deepslate_ore").get().defaultBlockState())
         );
         List<OreConfiguration.TargetBlockState> whiteOverworldSSOres = List.of(
-                OreConfiguration.target(stoneReplaceable, ModBlocks.ALL.get("white_shattered_shard_ore").get().defaultBlockState()),
-                OreConfiguration.target(deepslateReplaceable, ModBlocks.ALL.get("white_shattered_shard_deepslate_ore").get().defaultBlockState())
+                OreConfiguration.target(stoneReplaceable, NeoPrismBlocks.ALL.get("white_shattered_shard_ore").get().defaultBlockState()),
+                OreConfiguration.target(deepslateReplaceable, NeoPrismBlocks.ALL.get("white_shattered_shard_deepslate_ore").get().defaultBlockState())
         );
 
         register(context, RED_OVERWOLRD_SS_ORES_KEY, Feature.ORE, new OreConfiguration(redOverworldSSOres, 3));

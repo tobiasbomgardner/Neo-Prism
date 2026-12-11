@@ -14,7 +14,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     @Override
     protected void registerStatesAndModels() {
-        // example use: blockWithItem(ModBlocks.ALL.get("red_hay_bale"));
+        // example use: blockWithItem(NeoPrismBlocks.ALL.get("red_hay_bale"));
     }
 
     private void blockWithItem(RegistryObject<Block> blockRegistryObject) {

@@ -13,7 +13,7 @@ import net.weirdninja9.neo_prism.entity.entities.mobs.miniboss.ShardLizardComman
 import net.weirdninja9.neo_prism.entity.entities.mobs.shardlizards.*;
 import net.weirdninja9.neo_prism.entity.entities.projectiles.ShardLizardTailSpike;
 
-public class ModEntities {
+public class NeoPrismEntities {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
             DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, NeoPrism.MOD_ID);
 

@@ -8,7 +8,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.weirdninja9.neo_prism.NeoPrism;
 
-public class ModSounds {
+public class NeoPrismSounds {
     public static final DeferredRegister<SoundEvent> SOUND_EVENTS =
             DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, NeoPrism.MOD_ID);
 

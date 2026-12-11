@@ -6,7 +6,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 
 public class ModItemTags {
-    public static final TagKey<Item> DARTS = bind("darts");
+//    public static final TagKey<Item> DARTS = bind("darts");
 
     private ModItemTags() {}
 

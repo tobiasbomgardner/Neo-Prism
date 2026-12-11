@@ -16,17 +16,24 @@ public class ShardLizardCommanderModel<T extends ShardLizardCommander> extends H
 	private static final Vector3f ANIMATION_VECTOR_CACHE = new Vector3f();
 	private final ModelPart shardLizardCommander;
 	private final ModelPart head;
+	final ModelPart whole_body;
+	final ModelPart legs;
+	final ModelPart left_leg;
+	final ModelPart body;
+	final ModelPart bottom_body;
+	final ModelPart top_body;
+	final ModelPart jaw;
 
 	public ShardLizardCommanderModel(ModelPart root) {
 		shardLizardCommander = root.getChild("shardLizardCommander");
-		final ModelPart whole_body = shardLizardCommander.getChild("whole_body");
-		final ModelPart legs = whole_body.getChild("legs");
-		final ModelPart left_leg = legs.getChild("left_leg");
+		whole_body = shardLizardCommander.getChild("whole_body");
+		legs = whole_body.getChild("legs");
+		left_leg = legs.getChild("left_leg");
 		final ModelPart right_leg = legs.getChild("right_leg");
-		final ModelPart body = whole_body.getChild("body");
-		final ModelPart bottom_body = body.getChild("bottom_body");
+		body = whole_body.getChild("body");
+		bottom_body = body.getChild("bottom_body");
 		final ModelPart bottom_body_shards = bottom_body.getChild("bottom_body_shards");
-		final ModelPart top_body = bottom_body.getChild("top_body");
+		top_body = bottom_body.getChild("top_body");
 		final ModelPart top_body_shards = top_body.getChild("top_body_shards");
 		final ModelPart arms = top_body.getChild("arms");
 		final ModelPart left_arm = arms.getChild("left_arm");
@@ -40,7 +47,7 @@ public class ShardLizardCommanderModel<T extends ShardLizardCommander> extends H
 		final ModelPart broken_prismatic_eye = bottom_right_arm.getChild("broken_prismatic_eye");
 		final ModelPart crystal_right = top_right_arm.getChild("crystal_right");
 		head = top_body.getChild("head");
-		final ModelPart jaw = head.getChild("jaw");
+		jaw = head.getChild("jaw");
 		final ModelPart head_shards = head.getChild("head_shards");
 		final ModelPart tail = bottom_body.getChild("tail");
 		final ModelPart p1 = tail.getChild("p1");
@@ -278,6 +285,26 @@ public class ShardLizardCommanderModel<T extends ShardLizardCommander> extends H
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
 		shardLizardCommander.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+	}
+
+	public void transformToMouth(PoseStack poseStack) {
+		shardLizardCommander.translateAndRotate(poseStack);
+		whole_body.translateAndRotate(poseStack);
+		body.translateAndRotate(poseStack);
+		bottom_body.translateAndRotate(poseStack);
+		top_body.translateAndRotate(poseStack);
+		head.translateAndRotate(poseStack);
+		// Adjust Y by (headPivotY - jawPivotY = -2.116) / 16.0F if jaw's pivot sits slightly below head's pivot!
+		poseStack.translate(0.0F, 0.0F, -0.50F);
+	}
+
+	public void transformToLeftFoot(PoseStack poseStack) {
+		shardLizardCommander.translateAndRotate(poseStack);
+		whole_body.translateAndRotate(poseStack);
+		legs.translateAndRotate(poseStack);
+		left_leg.translateAndRotate(poseStack);
+		// 57 pixels down from left_leg's pivot to the bottom sole of the foot (57.0F / 16.0F = 3.5625F)
+		poseStack.translate(0.0F, 3.5625F, 0.0F);
 	}
 
 	@Override

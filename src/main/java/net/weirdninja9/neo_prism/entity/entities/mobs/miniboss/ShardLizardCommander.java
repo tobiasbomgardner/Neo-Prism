@@ -26,13 +26,16 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.phys.Vec3;
 import net.weirdninja9.neo_prism.NeoPrism;
 import net.weirdninja9.neo_prism.config.ModConfigHandler;
 import net.weirdninja9.neo_prism.entity.ai.shard_lizards.goals.miniboss.SLCommanderAttackGoal;
 import net.weirdninja9.neo_prism.entity.entities.origins.IAnimatedMiniBoss;
 import net.weirdninja9.neo_prism.entity.entities.origins.IShardLizard;
-import net.weirdninja9.neo_prism.init.ModParticles;
+import net.weirdninja9.neo_prism.init.NeoPrismParticles;
+import net.weirdninja9.neo_prism.particle.options.ShockwaveParticleOptions;
 import net.weirdninja9.neo_prism.util.EntityUtil;
+import org.joml.Quaternionf;
 
 import javax.annotation.Nullable;
 import java.util.*;
@@ -60,7 +63,6 @@ public class ShardLizardCommander extends IAnimatedMiniBoss implements IShardLiz
     public static final int THREE_STRIKES_COMBO = 10;
     public static final int DOUBLE_WHIP_HEAVY_SLASHES_W_SLAM = 11;
     public static final int VENGEANCE = 12;
-
     public final AnimationState stunRoarAnimationState = new AnimationState();
     public final AnimationState summonAnimationState = new AnimationState();
     public final AnimationState spitFireAnimationState = new AnimationState();
@@ -74,13 +76,57 @@ public class ShardLizardCommander extends IAnimatedMiniBoss implements IShardLiz
     public final AnimationState threeStrikesComboAnimationState = new AnimationState();
     public final AnimationState doubleWhipHeavySlashesWSlamAnimationState = new AnimationState();
     public final AnimationState vengeanceAnimationState = new AnimationState();
-
     private int noTargetSleepTicks = 0;
     private static final int SLEEP_AFTER_NO_TARGET_TICKS = 2400; // 2 minutes (2400 ticks)
     private int stunRoarCooldownTicks = 0;
     private int summonCooldownTicks = 0;
     private boolean triggeredSoulPhaseTransition = false;
+    private Vec3 clientMouthPos = null;
+    private Vec3 clientLeftFootPos = null;
+    private Quaternionf clientLeftFootRot = null;
 
+    public void setClientMouthPos(Vec3 pos) {
+        clientMouthPos = pos;
+    }
+    public void setClientLeftFootPos(Vec3 pos) {
+        clientLeftFootPos = pos;
+    }
+    public void setClientLeftFootTransform(Vec3 pos, Quaternionf rot) {
+        clientLeftFootPos = pos;
+        clientLeftFootRot = rot;
+    }
+
+
+    public Vec3 getMouthSpawnPos(double fallbackForward, double fallbackYOffset) {
+        if (clientMouthPos != null) {
+            return clientMouthPos;
+        }
+        Vec3 forward = Vec3.directionFromRotation(0.0F, yHeadRot);
+        return new Vec3(
+                getX() + forward.x * fallbackForward,
+                getEyeY() + fallbackYOffset,
+                getZ() + forward.z * fallbackForward
+        );
+    }
+    public Vec3 getLeftFootSpawnPos() {
+        if (clientLeftFootPos != null) {
+            return new Vec3(clientLeftFootPos.x, getY() + 0.01D, clientLeftFootPos.z);
+        }
+        return new Vec3(getX(), getY() + 0.01D, getZ());
+    }
+    public Vec3 getLeftFoot3DPos() {
+        return clientLeftFootPos != null ? clientLeftFootPos : new Vec3(getX(), getY() + 0.01D, getZ());
+    }
+
+    public Vec3 getLeftFootGroundPos() {
+        if (clientLeftFootPos != null) {
+            return new Vec3(clientLeftFootPos.x, getY() + 0.01D, clientLeftFootPos.z);
+        }
+        return new Vec3(getX(), getY() + 0.01D, getZ());
+    }
+    public Quaternionf getLeftFootRot() {
+        return clientLeftFootRot != null ? new Quaternionf(clientLeftFootRot) : new Quaternionf();
+    }
 
     @Override
     public int getActivateAnimDurationTicks() {
@@ -305,7 +351,7 @@ public class ShardLizardCommander extends IAnimatedMiniBoss implements IShardLiz
      * <p>[1] = 65.0f  (Lift End + Go Invisible)
      * <p>[2] = 85.0f (TP Home + Reveal)
      */
-    public float[] getEffectTicks() {
+    public float[] getVengeanceEffectTicks() {
         return new float[]{5.0f, 65.0f, 85.0f};
     }
 
@@ -451,6 +497,94 @@ public class ShardLizardCommander extends IAnimatedMiniBoss implements IShardLiz
     @Override
     public void tick() {
         super.tick();
+        if (isActivating() && level().isClientSide()) {
+            int actTick = getActivateAnimTicks();
+            if (actTick >= 35 && actTick <= 70 && (actTick - 35) % 5 == 0) {
+                Vec3 pos = getMouthSpawnPos(1.5D, -0.5D);
+
+                level().addParticle(
+                        new ShockwaveParticleOptions(16, 0.85F, 0.85F, 0.85F, 0.25F, 1.0F,
+                                false, false), pos.x, pos.y, pos.z, 0.0D, 0.0D, 0.0D
+                );
+            }
+        }
+        if (isAttacking() && getAttackType() == STUN_ROAR && level().isClientSide()) {
+            int atkTick = getAttackAnimTicks();
+            // Spawn shockwave rings every 5 ticks from tick 15.0 up to tick 37.6 (ticks 15, 20, 25, 30, 35)
+            if (atkTick >= 15 && atkTick <= 37.6F && (atkTick - 15) % 5 == 0) {
+                Vec3 pos = getMouthSpawnPos(1.5D, -0.5D);
+
+                level().addParticle(
+                        new ShockwaveParticleOptions(16, 0.85F, 0.85F, 0.85F, 0.25F, 1.0F,
+                                false, false), pos.x, pos.y, pos.z, 0.0D, 0.0D, 0.0D
+                );
+            }
+        }
+        if (isAttacking() && getAttackType() == SUMMON && level().isClientSide() && !isSummonAnimPaused()) {
+            int atkTick = getAttackAnimTicks();
+            Vec3 footPos = getLeftFoot3DPos();
+            // Never allow spawnY to sink below ground level (getY() + 0.02D)
+            double spawnY = Math.max(getY() + 0.02d, footPos.y + 0.01d);
+
+            // 1. Staggered Inward Pull-In Rings BEFORE First Stomp (10 -> 18 and 12 -> 20)
+            //    and BEFORE Second Stomp (40 -> 48 and 42 -> 50)
+            if (atkTick == 10 || atkTick == 12 || atkTick == 40 || atkTick == 42) {
+                float darkR = isSoulFirePhase() ? 0.10f : 0.60f;
+                float darkG = isSoulFirePhase() ? 0.45f : 0.30f;
+                float darkB = isSoulFirePhase() ? 0.65f : 0.06f;
+
+                level().addParticle(
+                        new ShockwaveParticleOptions(
+                                8, darkR, darkG, darkB, darkR, darkG, darkB,
+                                0.25f, 3.1f, "flat", yBodyRot, 0.0f, 0.0f, 0.0f,
+                                "ease_in", true, 0, 0.45f, 1.0f, 0.0f,
+                                0.0f, 0.0f
+                        ),
+                        footPos.x, spawnY, footPos.z,
+                        0.0d, 0.0d, 0.0d
+                );
+            }
+
+            // 2. Bright Outward Stomp Shockwaves at tick 23 and tick 57 (just before 58.4f ends)
+            if (atkTick == 23 || atkTick == 57) {
+                float r = isSoulFirePhase() ? 0.25f : 0.95f;
+                float g = isSoulFirePhase() ? 0.85f : 0.55f;
+                float b = isSoulFirePhase() ? 1.00f : 0.15f;
+
+                level().addParticle(
+                        new ShockwaveParticleOptions(16, r, g, b, 0.35f, 2.6f, true, false),
+                        footPos.x, spawnY, footPos.z, 0.0d, 0.0d, 0.0d
+                );
+            }
+        }
+        if (isAttacking() && getAttackType() == VENGEANCE && level().isClientSide()) {
+            int atkTick = getAttackAnimTicks();
+            boolean soulPhase = isSoulFirePhase();
+
+            // 1. Massive 30-block Inward Pull-In Ring: starts at TP reveal (tick 85) with duration 8 -> finishes at tick 93.0 (before 93.4)
+            if (atkTick == 85) {
+                float r = soulPhase ? 0.15F : 0.85F;
+                float g = soulPhase ? 0.65F : 0.35F;
+                float b = soulPhase ? 1.00F : 0.08F;
+
+                level().addParticle(
+                        new ShockwaveParticleOptions(8, r, g, b, 0.5F, 30.0F, true, true),
+                        getX(), getY() + 0.01D, getZ(), 0.0D, 0.0D, 0.0D
+                );
+            }
+
+            // 2. Massive 30-block Outward Nova Shockwave: starts at tick 95.8 (tick 96) with duration 9 -> finishes at tick 105
+            if (atkTick == 96) {
+                float r = soulPhase ? 0.35F : 1.00F;
+                float g = soulPhase ? 0.92F : 0.72F;
+                float b = soulPhase ? 1.00F : 0.12F;
+
+                level().addParticle(
+                        new ShockwaveParticleOptions(9, r, g, b, 0.5F, 30.0F, true, false),
+                        getX(), getY() + 0.01D, getZ(), 0.0D, 0.0D, 0.0D
+                );
+            }
+        }
         if (!level().isClientSide && isActive() && !(isAttacking() && getAttackType() == VENGEANCE)) {
             if (isInvulnerable()) {
                 setInvulnerable(false);
@@ -463,7 +597,7 @@ public class ShardLizardCommander extends IAnimatedMiniBoss implements IShardLiz
                 triggeredSoulPhaseTransition = true;
                 if (level() instanceof ServerLevel serverLevel) {
                     serverLevel.sendParticles(
-                            ModParticles.SOUL_FLAME.get(),
+                            NeoPrismParticles.SOUL_FLAME.get(),
                             getX(), getY() + (getBbHeight() * 0.5d), getZ(),
                             120,
                             getBbWidth() * 0.6d, getBbHeight() * 0.45d, getBbWidth() * 0.6d,

@@ -11,7 +11,7 @@ import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.minecraftforge.registries.RegistryObject;
-import net.weirdninja9.neo_prism.init.ModBlocks;
+import net.weirdninja9.neo_prism.init.NeoPrismBlocks;
 
 import java.util.Set;
 
@@ -23,12 +23,12 @@ public class ModBlockLootTables extends BlockLootSubProvider {
     @Override
     protected void generate() {
         /*Example uses:
-        this.dropSelf(ModBlocks.ALL.get("BLOCK_NAME").get());
+        this.dropSelf(NeoPrismBlocks.ALL.get("BLOCK_NAME").get());
 
         Make a loot table for shattered shard ores, but there is no XP
-        this.add(ModBlocks.ALL.get("ORE_BLOCK").get(),
-                block -> createShatteredShardOreDrops(ModBlocks.ALL.get("ORE_BLOCK").get(),
-                        ModItems.ALL.get("ORE_DROP").get(), 2.0f ,3.0f));*/
+        this.add(NeoPrismBlocks.ALL.get("ORE_BLOCK").get(),
+                block -> createShatteredShardOreDrops(NeoPrismBlocks.ALL.get("ORE_BLOCK").get(),
+                        NeoPrismItems.ALL.get("ORE_DROP").get(), 2.0f ,3.0f));*/
     }
 
     protected LootTable.Builder createShatteredShardOreDrops(Block block, Item item, float minDropCount, float maxDropCount) {
@@ -41,6 +41,6 @@ public class ModBlockLootTables extends BlockLootSubProvider {
 
     @Override
     protected Iterable<Block> getKnownBlocks() {
-        return ModBlocks.BLOCKS.getEntries().stream().map(RegistryObject::get)::iterator;
+        return NeoPrismBlocks.BLOCKS.getEntries().stream().map(RegistryObject::get)::iterator;
     }
 }

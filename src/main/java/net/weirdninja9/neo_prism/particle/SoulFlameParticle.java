@@ -1,14 +1,14 @@
-package net.weirdninja9.neo_prism.particles;
+package net.weirdninja9.neo_prism.particle;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.Mth;
 
-public class Flame extends TextureSheetParticle {
+public class SoulFlameParticle extends TextureSheetParticle {
     private final SpriteSet sprites;
 
-    private Flame(ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, SpriteSet sprites) {
+    private SoulFlameParticle(ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, SpriteSet sprites) {
         super(level, x, y, z, xSpeed, ySpeed, zSpeed);
         this.sprites = sprites;
         friction = 0.92F;
@@ -42,8 +42,8 @@ public class Flame extends TextureSheetParticle {
 
         @Override
         public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z,
-                                     double xSpeed, double ySpeed, double zSpeed) {
-            return new Flame(level, x, y, z, xSpeed, ySpeed, zSpeed, sprites);
+                                       double xSpeed, double ySpeed, double zSpeed) {
+            return new SoulFlameParticle(level, x, y, z, xSpeed, ySpeed, zSpeed, sprites);
         }
     }
 }

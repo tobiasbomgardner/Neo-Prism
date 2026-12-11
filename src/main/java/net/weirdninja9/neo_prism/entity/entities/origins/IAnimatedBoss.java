@@ -18,7 +18,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.weirdninja9.neo_prism.init.ModBlocks;
+import net.weirdninja9.neo_prism.init.NeoPrismBlocks;
 import net.weirdninja9.neo_prism.util.MathUtils;
 
 import java.util.Random;
@@ -350,7 +350,7 @@ public class IAnimatedBoss extends IAnimatedMonster {
                 Mth.floor(aabb.minX), Mth.floor(getY()), Mth.floor(aabb.minZ),
                 Mth.floor(aabb.maxX), Mth.floor(aabb.maxY), Mth.floor(aabb.maxZ))) {
             BlockState blockState = level().getBlockState(blockPos);
-            if (!blockState.isAir() && !blockState.is(ModBlocks.ALL.get("dungeon_block").get())) {
+            if (!blockState.isAir() && !blockState.is(NeoPrismBlocks.ALL.get("dungeon_block").get())) {
                 level().destroyBlock(blockPos, false, this);
             }
         }

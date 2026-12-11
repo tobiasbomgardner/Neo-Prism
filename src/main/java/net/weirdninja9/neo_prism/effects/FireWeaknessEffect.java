@@ -10,7 +10,7 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.weirdninja9.neo_prism.NeoPrism;
-import net.weirdninja9.neo_prism.init.ModEffects;
+import net.weirdninja9.neo_prism.init.NeoPrismEffects;
 
 @Mod.EventBusSubscriber(modid = NeoPrism.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class FireWeaknessEffect extends MobEffect {
@@ -23,7 +23,7 @@ public class FireWeaknessEffect extends MobEffect {
         if (!event.getSource().is(DamageTypeTags.IS_FIRE)) return;
 
         LivingEntity target = event.getEntity();
-        MobEffectInstance weakness = target.getEffect(ModEffects.FIRE_WEAKNESS.get());
+        MobEffectInstance weakness = target.getEffect(NeoPrismEffects.FIRE_WEAKNESS.get());
         if (weakness == null) return; // Do nothing if entity doesn't have Fire Weakness
 
         MobEffectInstance resistance = target.getEffect(MobEffects.FIRE_RESISTANCE);

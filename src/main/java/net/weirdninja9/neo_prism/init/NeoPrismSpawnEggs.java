@@ -15,7 +15,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class ModSpawnEggs {
+public class NeoPrismSpawnEggs {
 
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, NeoPrism.MOD_ID);
@@ -32,22 +32,22 @@ private static final List<String> EGGS_COMPLETE = null;
     private static void setUpMapsAndColors() {
         BACKGROUND_COLORS.put("shard_lizard_scout", 0x3d3d43);
         HIGHLIGHT_COLORS.put("shard_lizard_scout", 0xff0000);
-        MOBS.put("shard_lizard_scout", ModEntities.SHARD_LIZARD_SCOUT);
+        MOBS.put("shard_lizard_scout", NeoPrismEntities.SHARD_LIZARD_SCOUT);
         BACKGROUND_COLORS.put("shard_lizard_charger", 0x3d3d43);
         HIGHLIGHT_COLORS.put("shard_lizard_charger", 0xffffff);
-        MOBS.put("shard_lizard_charger", ModEntities.SHARD_LIZARD_CHARGER);
+        MOBS.put("shard_lizard_charger", NeoPrismEntities.SHARD_LIZARD_CHARGER);
         BACKGROUND_COLORS.put("shard_lizard_slasher", 0x3d3d43);
         HIGHLIGHT_COLORS.put("shard_lizard_slasher", 0x820000);
-        MOBS.put("shard_lizard_slasher", ModEntities.SHARD_LIZARD_SLASHER);
+        MOBS.put("shard_lizard_slasher", NeoPrismEntities.SHARD_LIZARD_SLASHER);
         BACKGROUND_COLORS.put("shard_lizard_thrasher", 0x3d3d43);
         HIGHLIGHT_COLORS.put("shard_lizard_thrasher", 0x91919c);
-        MOBS.put("shard_lizard_thrasher", ModEntities.SHARD_LIZARD_THRASHER);
+        MOBS.put("shard_lizard_thrasher", NeoPrismEntities.SHARD_LIZARD_THRASHER);
         BACKGROUND_COLORS.put("shard_lizard_spike_thrower", 0x3d3d43);
         HIGHLIGHT_COLORS.put("shard_lizard_spike_thrower", 0x00ff08);
-        MOBS.put("shard_lizard_spike_thrower", ModEntities.SHARD_LIZARD_SPIKE_THROWER);
+        MOBS.put("shard_lizard_spike_thrower", NeoPrismEntities.SHARD_LIZARD_SPIKE_THROWER);
         BACKGROUND_COLORS.put("shard_lizard_commander", 0x3d3d43);
         HIGHLIGHT_COLORS.put("shard_lizard_commander", 0xd400ff);
-        MOBS.put("shard_lizard_commander", ModEntities.SHARD_LIZARD_COMMANDER);
+        MOBS.put("shard_lizard_commander", NeoPrismEntities.SHARD_LIZARD_COMMANDER);
     }
 
 

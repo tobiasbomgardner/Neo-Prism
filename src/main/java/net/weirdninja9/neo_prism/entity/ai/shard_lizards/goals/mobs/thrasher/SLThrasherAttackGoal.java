@@ -10,7 +10,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.weirdninja9.neo_prism.init.ModEffects;
+import net.weirdninja9.neo_prism.init.NeoPrismEffects;
 import net.weirdninja9.neo_prism.entity.entities.mobs.shardlizards.ShardLizardThrasher;
 
 import java.util.EnumSet;
@@ -363,6 +363,6 @@ public class SLThrasherAttackGoal extends Goal {
 
     /** Applies the Paralysis effect **/
     private void applyParalysis(LivingEntity target) {
-        target.addEffect(new MobEffectInstance(ModEffects.PARALYSIS.get(), PARALYSIS_DURATION_TICKS, PARALYSIS_AMPLIFIER));
+        target.addEffect(new MobEffectInstance(NeoPrismEffects.PARALYSIS.get(), PARALYSIS_DURATION_TICKS, PARALYSIS_AMPLIFIER));
     }
 }

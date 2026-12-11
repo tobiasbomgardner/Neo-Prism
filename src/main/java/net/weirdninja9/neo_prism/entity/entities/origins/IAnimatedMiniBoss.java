@@ -7,7 +7,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
-import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -16,10 +15,9 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.weirdninja9.neo_prism.init.ModBlocks;
+import net.weirdninja9.neo_prism.init.NeoPrismBlocks;
 
 import javax.annotation.Nullable;
 
@@ -278,7 +276,7 @@ public abstract class IAnimatedMiniBoss extends IAnimatedMob {
                 Mth.floor(aabb.minX), Mth.floor(getY()), Mth.floor(aabb.minZ),
                 Mth.floor(aabb.maxX), Mth.floor(aabb.maxY), Mth.floor(aabb.maxZ))) {
             BlockState blockState = level().getBlockState(blockPos);
-            if (!blockState.isAir() && !blockState.is(ModBlocks.ALL.get("dungeon_block").get())) {
+            if (!blockState.isAir() && !blockState.is(NeoPrismBlocks.ALL.get("dungeon_block").get())) {
                 level().destroyBlock(blockPos, false, this);
             }
         }

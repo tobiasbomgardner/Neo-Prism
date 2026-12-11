@@ -22,7 +22,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-public class ModBlocks {
+public class NeoPrismBlocks {
     public static final DeferredRegister<Block> BLOCKS =
             DeferredRegister.create(ForgeRegistries.BLOCKS, NeoPrism.MOD_ID);
 
@@ -481,11 +481,11 @@ public class ModBlocks {
     }
 
     private static <T extends Block> RegistryObject<Item> registerBlockItem(String name, RegistryObject<T> block) {
-        return ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
+        return NeoPrismItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
     }
 
     private static void registerPrismBlock() {
-        RegistryObject<Block> obj = registerBlock("prism_block", () -> new Block(BlockBehaviour.Properties.copy(Blocks.REINFORCED_DEEPSLATE).sound(SoundType.AMETHYST)));
+        RegistryObject<Block> obj = registerBlock("prism_block", () -> new DungeonBlock(BlockBehaviour.Properties.of().sound(SoundType.STONE).instrument(NoteBlockInstrument.BASEDRUM).strength(-1.0f, 3600000.0f).noLootTable().isValidSpawn((pState, pLevel, pPos, pValue) -> false)));
         ALL.put("prism_block", obj);
         SORTED_ORDER_WIP.add("prism_block");
     }

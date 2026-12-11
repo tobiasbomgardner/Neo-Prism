@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
-import net.weirdninja9.neo_prism.init.ModEntities;
+import net.weirdninja9.neo_prism.init.NeoPrismEntities;
 import org.joml.Quaternionf;
 
 public class FallingBlockEntity extends Entity {
@@ -39,14 +39,14 @@ public class FallingBlockEntity extends Entity {
     }
 
     public FallingBlockEntity(Level worldIn, BlockState blockState, float vy) {
-        super(ModEntities.FALLING_BLOCK_ENTITY.get(), worldIn);
+        super(NeoPrismEntities.FALLING_BLOCK_ENTITY.get(), worldIn);
         setMode(FallingMoveType.RENDER_MOVE);
         setBlockState(blockState);
         setAnimVY(vy);
     }
 
     public FallingBlockEntity(Level level, double px, double py, double pz, BlockState blockState, int duration) {
-        super(ModEntities.FALLING_BLOCK_ENTITY.get(), level);
+        super(NeoPrismEntities.FALLING_BLOCK_ENTITY.get(), level);
         setMode(FallingMoveType.OVERALL_MOVE);
         setBlockState(blockState);
         setPos(px, py + (double) ((1.0f - getBbHeight()) / 2.0f), pz);
@@ -58,7 +58,7 @@ public class FallingBlockEntity extends Entity {
     }
 
     public FallingBlockEntity(Level level, BlockState blockState, Quaternionf quaternionf, int duration, float vy) {
-        super(ModEntities.FALLING_BLOCK_ENTITY.get(), level);
+        super(NeoPrismEntities.FALLING_BLOCK_ENTITY.get(), level);
         setMode(FallingMoveType.SIMULATE_RUPTURE);
         setBlockState(blockState);
         setQuaternionf(quaternionf);

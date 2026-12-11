@@ -25,11 +25,11 @@ import net.weirdninja9.neo_prism.NeoPrism;
 import net.weirdninja9.neo_prism.config.ModConfigHandler;
 import net.weirdninja9.neo_prism.entity.entities.origins.AbstractShardLizard;
 import net.weirdninja9.neo_prism.entity.entities.origins.IShardLizard;
+import net.weirdninja9.neo_prism.init.NeoPrismItems;
 import net.weirdninja9.neo_prism.item.ModArmorMaterials;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.weirdninja9.neo_prism.entity.ai.shard_lizards.goals.mobs.scout.SLScoutAttackGoal;
-import net.weirdninja9.neo_prism.init.ModItems;
 import net.weirdninja9.neo_prism.util.EntityUtil;
 
 import javax.annotation.Nullable;
@@ -197,7 +197,7 @@ public class ShardLizardScout extends AbstractShardLizard implements InventoryCa
     }
 
     public boolean wantsToPickUp(ItemStack item) {
-        return !item.isEmpty() && ModItems.getShards().stream().anyMatch(item::is);
+        return !item.isEmpty() && NeoPrismItems.getShards().stream().anyMatch(item::is);
     }
 
     public void tick() {
@@ -220,7 +220,7 @@ public class ShardLizardScout extends AbstractShardLizard implements InventoryCa
                 shedScaleAnimationTicks = 0;
                 if (shouldDropLizardScale) {
                     shouldDropLizardScale = false;
-                    ItemStack drop = new ItemStack(ModItems.ALL.get("lizard_scale").get());
+                    ItemStack drop = new ItemStack(NeoPrismItems.ALL.get("lizard_scale").get());
                     ItemEntity itemEntity = new ItemEntity(level(),
                             position().x + 0.5, position().y + 1.0,
                             position().z + 0.5, drop);

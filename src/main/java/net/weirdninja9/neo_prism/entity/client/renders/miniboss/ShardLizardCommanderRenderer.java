@@ -2,6 +2,7 @@ package net.weirdninja9.neo_prism.entity.client.renders.miniboss;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -11,10 +12,13 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.phys.Vec3;
 import net.weirdninja9.neo_prism.NeoPrism;
 import net.weirdninja9.neo_prism.entity.client.ModModelLayers;
 import net.weirdninja9.neo_prism.entity.client.models.miniboss.ShardLizardCommanderModel;
 import net.weirdninja9.neo_prism.entity.entities.mobs.miniboss.ShardLizardCommander;
+import org.joml.Quaternionf;
+import org.joml.Vector4f;
 
 public class ShardLizardCommanderRenderer extends MobRenderer<ShardLizardCommander, ShardLizardCommanderModel<ShardLizardCommander>> {
     private static final ResourceLocation[] BASE = new ResourceLocation[] {
@@ -61,8 +65,46 @@ public class ShardLizardCommanderRenderer extends MobRenderer<ShardLizardCommand
     @Override
     public void render(ShardLizardCommander entity, float entityYaw, float partialTicks, PoseStack matrixStack,
                        MultiBufferSource source, int packedLight) {
-
         super.render(entity, entityYaw, partialTicks, matrixStack, source, packedLight);
+
+        // 1. Animated Mouth World Position
+        PoseStack boneStack = new PoseStack();
+        float bodyYaw = Mth.rotLerp(partialTicks, entity.yBodyRotO, entity.yBodyRot);
+        boneStack.mulPose(Axis.YP.rotationDegrees(180.0F - bodyYaw));
+        boneStack.scale(-1.0F, -1.0F, 1.0F);
+        scale(entity, boneStack, partialTicks);
+        boneStack.translate(0.0F, -1.501F, 0.0F);
+
+        model.transformToMouth(boneStack);
+
+        Vector4f localPos = new Vector4f(0.0F, 0.0F, 0.0F, 1.0F);
+        localPos.mul(boneStack.last().pose());
+        entity.setClientMouthPos(new Vec3(
+                entity.getX() + localPos.x(),
+                entity.getY() + localPos.y(),
+                entity.getZ() + localPos.z()
+        ));
+
+        // 2. Animated Left Foot True 3D Position & Rotation
+        PoseStack footStack = new PoseStack();
+        footStack.mulPose(Axis.YP.rotationDegrees(180.0F - bodyYaw));
+        footStack.scale(-1.0F, -1.0F, 1.0F);
+        scale(entity, footStack, partialTicks);
+        footStack.translate(0.0F, -1.501F, 0.0F);
+        model.transformToLeftFoot(footStack);
+
+        Vector4f footLocal = new Vector4f(0.0F, 0.0F, 0.0F, 1.0F);
+        footLocal.mul(footStack.last().pose());
+        Quaternionf footRot = footStack.last().pose().getUnnormalizedRotation(new Quaternionf());
+
+        entity.setClientLeftFootTransform(
+                new Vec3(
+                        entity.getX() + footLocal.x(),
+                        entity.getY() + footLocal.y(),
+                        entity.getZ() + footLocal.z()
+                ),
+                footRot
+        );
     }
 
     private static ResourceLocation rl(String path) {

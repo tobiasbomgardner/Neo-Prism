@@ -16,7 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.weirdninja9.neo_prism.NeoPrism;
 import net.weirdninja9.neo_prism.config.ModConfigHandler;
-import net.weirdninja9.neo_prism.init.ModEffects;
+import net.weirdninja9.neo_prism.init.NeoPrismEffects;
 import net.weirdninja9.neo_prism.entity.ai.shard_lizards.goals.mobs.slasher.SLSlasherAttackGoal;
 import net.weirdninja9.neo_prism.entity.entities.origins.AbstractShardLizard;
 import net.weirdninja9.neo_prism.entity.entities.origins.IShardLizard;
@@ -63,7 +63,7 @@ public class ShardLizardSlasher extends AbstractShardLizard {
     }
 
     public int chooseRandomAttackType() {
-        boolean canUseCombo = (isTargetAlive() && target().hasEffect(ModEffects.PARALYSIS.get()));
+        boolean canUseCombo = (isTargetAlive() && target().hasEffect(NeoPrismEffects.PARALYSIS.get()));
         return canUseCombo ? getRandom().nextInt(4) : getRandom().nextInt(3);
     }
 
@@ -84,7 +84,7 @@ public class ShardLizardSlasher extends AbstractShardLizard {
         LivingEntity target = getTarget();
         if (!isAttacking() || target == null) return;
         if (getAttackType() == ATTACK_COMBO) return;
-        if (!target.hasEffect(ModEffects.PARALYSIS.get())) return;
+        if (!target.hasEffect(NeoPrismEffects.PARALYSIS.get())) return;
 
         setAttackType(ATTACK_COMBO);
         attackAnimTicks = 0;

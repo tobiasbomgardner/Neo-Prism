@@ -3,7 +3,7 @@ package net.weirdninja9.neo_prism.entity.ai.shard_lizards.goals.mobs.slasher;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.weirdninja9.neo_prism.init.ModEffects;
+import net.weirdninja9.neo_prism.init.NeoPrismEffects;
 import net.weirdninja9.neo_prism.entity.entities.mobs.shardlizards.ShardLizardSlasher;
 
 import java.util.EnumSet;
@@ -119,7 +119,7 @@ public class SLSlasherAttackGoal extends Goal {
         slasher.getLookControl().setLookAt(target, 30.0f, 30.0f);
 
         // If target gets paralyzed while approaching, roll a chance (or force) COMBO
-        if (queuedAttackType != ShardLizardSlasher.ATTACK_COMBO && target.hasEffect(ModEffects.PARALYSIS.get())) {
+        if (queuedAttackType != ShardLizardSlasher.ATTACK_COMBO && target.hasEffect(NeoPrismEffects.PARALYSIS.get())) {
             queuedAttackType = ShardLizardSlasher.ATTACK_COMBO;
         }
 

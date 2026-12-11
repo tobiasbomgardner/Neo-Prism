@@ -6,6 +6,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -15,7 +16,11 @@ import net.weirdninja9.neo_prism.entity.client.models.miniboss.ShardLizardComman
 import net.weirdninja9.neo_prism.entity.client.models.mobs.*;
 import net.weirdninja9.neo_prism.entity.client.models.projectiles.ShardLizardTailSpikeModel;
 import net.weirdninja9.neo_prism.entity.effects.CameraShakeEntity;
-import net.weirdninja9.neo_prism.init.ModEffects;
+import net.weirdninja9.neo_prism.init.NeoPrismEffects;
+import net.weirdninja9.neo_prism.init.NeoPrismParticles;
+import net.weirdninja9.neo_prism.particle.FlameParticle;
+import net.weirdninja9.neo_prism.particle.ShockwaveParticle;
+import net.weirdninja9.neo_prism.particle.SoulFlameParticle;
 
 import java.util.List;
 
@@ -25,6 +30,13 @@ public class ModClientEvents {
 
     @Mod.EventBusSubscriber(modid = NeoPrism.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
     public static class ModBuss {
+
+        @SubscribeEvent
+        public static void registerParticleFactories(RegisterParticleProvidersEvent event) {
+            event.registerSpriteSet(NeoPrismParticles.FLAME.get(), FlameParticle.Provider::new);
+            event.registerSpriteSet(NeoPrismParticles.SOUL_FLAME.get(), SoulFlameParticle.Provider::new);
+            event.registerSpriteSet(NeoPrismParticles.SHOCKWAVE.get(), ShockwaveParticle.Provider::new);
+        }
 
         @SubscribeEvent
         public static void registerLayer(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -73,7 +85,7 @@ public class ModClientEvents {
         @SubscribeEvent
         public static void applyParalysisFovModifier(ViewportEvent.ComputeFov event) {
             Player player = Minecraft.getInstance().player;
-            if (player != null && player.hasEffect(ModEffects.PARALYSIS.get())) {
+            if (player != null && player.hasEffect(NeoPrismEffects.PARALYSIS.get())) {
                 event.setFOV(event.getFOV() * 0.85D);
             }
         }
@@ -81,7 +93,7 @@ public class ModClientEvents {
         @SubscribeEvent
         public static void lockParalysisCamera(ViewportEvent.ComputeCameraAngles event) {
             Player player = Minecraft.getInstance().player;
-            if (player == null || !player.hasEffect(ModEffects.PARALYSIS.get())) {
+            if (player == null || !player.hasEffect(NeoPrismEffects.PARALYSIS.get())) {
                 return;
             }
 

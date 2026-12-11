@@ -8,7 +8,7 @@ import net.minecraftforge.registries.RegistryObject;
 import net.weirdninja9.neo_prism.NeoPrism;
 import net.weirdninja9.neo_prism.worldgen.structures.processors.NoWaterInStructureProcessor;
 
-public class ModProcessors {
+public class NeoPrismProcessors {
     public static final DeferredRegister<StructureProcessorType<?>> STRUCTURE_PROCESSOR ;
     public static final RegistryObject<StructureProcessorType<NoWaterInStructureProcessor>> NO_WATER_PROCESSOR;
 

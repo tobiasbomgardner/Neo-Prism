@@ -16,10 +16,10 @@ import net.weirdninja9.neo_prism.entity.entities.origins.IAnimatedMonster;
 import net.weirdninja9.neo_prism.entity.entities.mobs.miniboss.ShardLizardCommander;
 import net.weirdninja9.neo_prism.entity.effects.CameraShakeEntity;
 import net.weirdninja9.neo_prism.entity.entities.origins.IShardLizard;
-import net.weirdninja9.neo_prism.init.ModDamageTypes;
-import net.weirdninja9.neo_prism.init.ModEffects;
-import net.weirdninja9.neo_prism.init.ModEntities;
-import net.weirdninja9.neo_prism.init.ModParticles;
+import net.weirdninja9.neo_prism.init.NeoPrismDamageTypes;
+import net.weirdninja9.neo_prism.init.NeoPrismEffects;
+import net.weirdninja9.neo_prism.init.NeoPrismEntities;
+import net.weirdninja9.neo_prism.init.NeoPrismParticles;
 
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -312,7 +312,7 @@ public class SLCommanderAttackGoal extends Goal {
                 if (target.hurt(commander.damageSources().mobAttack(commander), dmg)) {
                     commander.reduceVengeanceMeter(1);
                     if (type == ShardLizardCommander.STUN_SLAM) {
-                        target.addEffect(new MobEffectInstance(ModEffects.PARALYSIS.get(), 60, 0));
+                        target.addEffect(new MobEffectInstance(NeoPrismEffects.PARALYSIS.get(), 60, 0));
                     }
                 }
             }
@@ -357,7 +357,7 @@ public class SLCommanderAttackGoal extends Goal {
             boolean soulPhase = commander.isSoulFirePhase();
             for (LivingEntity victim : roarVictims) {
                 if (victim != null && victim.isAlive()) {
-                    victim.addEffect(new MobEffectInstance(ModEffects.PARALYSIS.get(), 80, 0));
+                    victim.addEffect(new MobEffectInstance(NeoPrismEffects.PARALYSIS.get(), 80, 0));
                     if (soulPhase) {
                         victim.setSecondsOnFire(3);
                     }
@@ -477,16 +477,16 @@ public class SLCommanderAttackGoal extends Goal {
      **/
     private EntityType<? extends IAnimatedMonster> rollRandomShardLizard() {
         float roll = commander.getRandom().nextFloat();
-        if (roll < 0.05f) return ModEntities.SHARD_LIZARD_CHARGER.get(); // 5% (Rarest)
-        if (roll < 0.15f) return ModEntities.SHARD_LIZARD_THRASHER.get(); // 10%
-        if (roll < 0.35f) return ModEntities.SHARD_LIZARD_SPIKE_THROWER.get(); // 20%
-        if (roll < 0.65f) return ModEntities.SHARD_LIZARD_SLASHER.get(); // 30%
-        return ModEntities.SHARD_LIZARD_SCOUT.get(); // 35% (Most Common)
+        if (roll < 0.05f) return NeoPrismEntities.SHARD_LIZARD_CHARGER.get(); // 5% (Rarest)
+        if (roll < 0.15f) return NeoPrismEntities.SHARD_LIZARD_THRASHER.get(); // 10%
+        if (roll < 0.35f) return NeoPrismEntities.SHARD_LIZARD_SPIKE_THROWER.get(); // 20%
+        if (roll < 0.65f) return NeoPrismEntities.SHARD_LIZARD_SLASHER.get(); // 30%
+        return NeoPrismEntities.SHARD_LIZARD_SCOUT.get(); // 35% (Most Common)
     }
 
     /**
      * =======================================================================
-     * 4. SPIT_FIRE (Ticks 40.0 -> 160.0: locked facing, FLAME beam, burn + dmg)
+     * 4. SPIT_FIRE (Ticks 40.0 -> 160.0: locked facing, FLAME beam, burn + dmg, & Fire Weakness)
      * =======================================================================
      **/
     private void tickSpitFire(LivingEntity target, int animTick) {
@@ -539,9 +539,9 @@ public class SLCommanderAttackGoal extends Goal {
         Vec3 beamDir = beamLength > 0.001d ? beamVec.normalize() : flatForward;
 
         // 3. Fill the angled corridor from mouthPos to endPos with custom FLAME particles
-        // Choose Soul Flame at <= 25% HP, otherwise regular Flame
+        // Choose Soul FlameParticle at <= 25% HP, otherwise regular FlameParticle
         boolean isSoulPhase = commander.isSoulFirePhase();
-        var flameParticle = isSoulPhase ? ModParticles.SOUL_FLAME.get() : ModParticles.FLAME.get();
+        var flameParticle = isSoulPhase ? NeoPrismParticles.SOUL_FLAME.get() : NeoPrismParticles.FLAME.get();
 
         int steps = Math.max(1, (int) (beamLength * 2.5d));
         for (int i = 0; i <= steps; i++) {
@@ -569,11 +569,11 @@ public class SLCommanderAttackGoal extends Goal {
                 victim.setSecondsOnFire(4);
                 if (animTick % 5 == 0) {
                     float fireDmg = (float) (4.0f * commander.getCombatConfig().spitFireDamageMultiplier.get() * soulDamageMult);
-                    victim.hurt(ModDamageTypes.customFireDamage(serverLevel, commander), fireDmg);
+                    victim.hurt(NeoPrismDamageTypes.customFireDamage(serverLevel, commander), fireDmg);
                     if (!isSoulPhase) {
-                        victim.addEffect(new MobEffectInstance(ModEffects.FIRE_WEAKNESS.get(), 80));
+                        victim.addEffect(new MobEffectInstance(NeoPrismEffects.FIRE_WEAKNESS.get(), 80));
                     } else {
-                        victim.addEffect(new MobEffectInstance(ModEffects.FIRE_WEAKNESS.get(), 40));
+                        victim.addEffect(new MobEffectInstance(NeoPrismEffects.FIRE_WEAKNESS.get(), 40));
                     }
                 }
             }
@@ -596,7 +596,7 @@ public class SLCommanderAttackGoal extends Goal {
     private void tickVengeance(int animTick) {
         if (!(commander.level() instanceof ServerLevel serverLevel)) return;
 
-        float[] effectTicks = commander.getEffectTicks(); // {5.0f, 6.5f, 85.0f}
+        float[] effectTicks = commander.getVengeanceEffectTicks(); // {5.0f, 6.5f, 85.0f}
         float liftStartTick = effectTicks[0];
         float liftEndInvisibleTick = effectTicks[1];
         float tpRevealTick = effectTicks[2];
@@ -685,11 +685,11 @@ public class SLCommanderAttackGoal extends Goal {
             float dmg = commander.getCurrentAttackDamage()[0];
             for (LivingEntity victim : victims) {
                 victim.setSecondsOnFire(5);
-                victim.hurt(ModDamageTypes.vengeanceDamage(serverLevel, commander), dmg);
+                victim.hurt(NeoPrismDamageTypes.vengeanceDamage(serverLevel, commander), dmg);
                 if (!commander.isSoulFirePhase()) {
-                    victim.addEffect(new MobEffectInstance(ModEffects.FIRE_WEAKNESS.get(), 80));
+                    victim.addEffect(new MobEffectInstance(NeoPrismEffects.FIRE_WEAKNESS.get(), 80));
                 } else {
-                    victim.addEffect(new MobEffectInstance(ModEffects.FIRE_WEAKNESS.get(), 40));
+                    victim.addEffect(new MobEffectInstance(NeoPrismEffects.FIRE_WEAKNESS.get(), 40));
                 }
             }
 
@@ -699,8 +699,8 @@ public class SLCommanderAttackGoal extends Goal {
 
     private void spawnVengeanceNova(ServerLevel serverLevel, double centerX, double centerY, double centerZ, double radius) {
         var novaParticle = commander.isSoulFirePhase()
-                ? ModParticles.SOUL_FLAME.get()
-                : ModParticles.FLAME.get();
+                ? NeoPrismParticles.SOUL_FLAME.get()
+                : NeoPrismParticles.FLAME.get();
 
         // Part A: Fill the 30-block circular arena floor at the Commander's Y-level
         int radialRings = 20;

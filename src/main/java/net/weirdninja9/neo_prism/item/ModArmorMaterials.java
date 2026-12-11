@@ -6,44 +6,44 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.weirdninja9.neo_prism.NeoPrism;
-import net.weirdninja9.neo_prism.init.ModItems;
+import net.weirdninja9.neo_prism.init.NeoPrismItems;
 
 import java.util.function.Supplier;
 
 public enum ModArmorMaterials implements ArmorMaterial {
     RED("red", 33, new int[]{ 3, 8, 6, 3 }, 25,
             SoundEvents.ARMOR_EQUIP_DIAMOND, 2f, 0f,
-            () -> Ingredient.of(ModItems.ARMOR_ITEMS.get("red_shard").get())),
+            () -> Ingredient.of(NeoPrismItems.ARMOR_ITEMS.get("red_shard").get())),
     ORANGE("orange", 33, new int[]{ 3, 8, 6, 3 }, 25,
             SoundEvents.ARMOR_EQUIP_DIAMOND, 2f, 0f,
-            () -> Ingredient.of(ModItems.ARMOR_ITEMS.get("orange_shard").get())),
+            () -> Ingredient.of(NeoPrismItems.ARMOR_ITEMS.get("orange_shard").get())),
     YELLOW("yellow", 33, new int[]{ 3, 8, 6, 3 }, 25,
             SoundEvents.ARMOR_EQUIP_DIAMOND, 2f, 0f,
-            () -> Ingredient.of(ModItems.ARMOR_ITEMS.get("yellow_shard").get())),
+            () -> Ingredient.of(NeoPrismItems.ARMOR_ITEMS.get("yellow_shard").get())),
     GREEN("green", 33, new int[]{ 3, 8, 6, 3 }, 25,
             SoundEvents.ARMOR_EQUIP_DIAMOND, 2f, 0f,
-            () -> Ingredient.of(ModItems.ARMOR_ITEMS.get("green_shard").get())),
+            () -> Ingredient.of(NeoPrismItems.ARMOR_ITEMS.get("green_shard").get())),
     BLUE("blue", 33, new int[]{ 3, 8, 6, 3 }, 25,
             SoundEvents.ARMOR_EQUIP_DIAMOND, 12f, 0f,
-            () -> Ingredient.of(ModItems.ARMOR_ITEMS.get("blue_shard").get())),
+            () -> Ingredient.of(NeoPrismItems.ARMOR_ITEMS.get("blue_shard").get())),
     CYAN("cyan", 33, new int[]{ 3, 8, 6, 3 }, 25,
             SoundEvents.ARMOR_EQUIP_DIAMOND, 2f, 0f,
-            () -> Ingredient.of(ModItems.ARMOR_ITEMS.get("cyan_shard").get())),
+            () -> Ingredient.of(NeoPrismItems.ARMOR_ITEMS.get("cyan_shard").get())),
     PURPLE("purple", 33, new int[]{ 3, 8, 6, 3 }, 25,
             SoundEvents.ARMOR_EQUIP_DIAMOND, 2f, 0f,
-            () -> Ingredient.of(ModItems.ARMOR_ITEMS.get("purple_shard").get())),
+            () -> Ingredient.of(NeoPrismItems.ARMOR_ITEMS.get("purple_shard").get())),
     PINK("pink", 33, new int[]{ 3, 8, 6, 3 }, 25,
             SoundEvents.ARMOR_EQUIP_DIAMOND, 2f, 0f,
-            () -> Ingredient.of(ModItems.ARMOR_ITEMS.get("pink_shard").get())),
+            () -> Ingredient.of(NeoPrismItems.ARMOR_ITEMS.get("pink_shard").get())),
     WHITE("white", 33, new int[]{ 3, 8, 6, 3 }, 25,
             SoundEvents.ARMOR_EQUIP_DIAMOND, 2f, 0f,
-            () -> Ingredient.of(ModItems.ARMOR_ITEMS.get("white_shard").get())),
+            () -> Ingredient.of(NeoPrismItems.ARMOR_ITEMS.get("white_shard").get())),
     LIZARD_SCALE("lizard_scale", 33, new int[]{ 3, 8, 6, 3 }, 20,
             SoundEvents.ARMOR_EQUIP_DIAMOND, 2.5f, 0.5f,
-            () -> Ingredient.of(ModItems.ARMOR_ITEMS.get("lizard_scale").get())),
+            () -> Ingredient.of(NeoPrismItems.ARMOR_ITEMS.get("lizard_scale").get())),
     PRISMATIC("prismatic", 57, new int[]{ 5, 10, 8, 4 }, 25,
             SoundEvents.ARMOR_EQUIP_NETHERITE, 3.5f, 1f,
-            () -> Ingredient.of(ModItems.ARMOR_ITEMS.get("prismatic_gem").get()));
+            () -> Ingredient.of(NeoPrismItems.ARMOR_ITEMS.get("prismatic_gem").get()));
 
     private final String name;
     private final int durabilityMultiplier;

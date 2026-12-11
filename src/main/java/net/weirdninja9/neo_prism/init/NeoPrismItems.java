@@ -16,7 +16,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class ModItems {
+public class NeoPrismItems {
 
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, NeoPrism.MOD_ID);
@@ -315,7 +315,10 @@ public class ModItems {
     public static final List<String> SORTED_ORDER_WIP = new ArrayList<>();
 
     private static void registerCOMPLETE(String id, int maxStackSize, Rarity rarity) {
-        RegistryObject<Item> obj = ITEMS.register(id, () -> new Item(new Item.Properties().stacksTo(maxStackSize).rarity(rarity)));
+        RegistryObject<Item> obj =
+                id.equals("corrupted_prisma_core_shard") || id.equals("corrupted_prisma_core")
+                        ? ITEMS.register(id, () -> new Item(new Item.Properties().stacksTo(maxStackSize).rarity(rarity).fireResistant()))
+                        : ITEMS.register(id, () -> new Item(new Item.Properties().stacksTo(maxStackSize).rarity(rarity)));
         ALL.put(id, obj);
         SORTED_ORDER_COMPLETE.add(id);
         String[] itemType = id.split("_");
@@ -331,7 +334,10 @@ public class ModItems {
         }
     }
     private static void registerWIP(String id, int maxStackSize, Rarity rarity) {
-        RegistryObject<Item> obj = ITEMS.register(id, () -> new Item(new Item.Properties().stacksTo(maxStackSize).rarity(rarity)));
+        RegistryObject<Item> obj =
+                id.equals("corrupted_prisma_core_shard") || id.equals("corrupted_prisma_core")
+                        ? ITEMS.register(id, () -> new Item(new Item.Properties().stacksTo(maxStackSize).rarity(rarity).fireResistant()))
+                        : ITEMS.register(id, () -> new Item(new Item.Properties().stacksTo(maxStackSize).rarity(rarity)));
         ALL.put(id, obj);
         SORTED_ORDER_WIP.add(id);
         String[] itemType = id.split("_");

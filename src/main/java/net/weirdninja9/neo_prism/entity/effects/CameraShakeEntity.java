@@ -16,7 +16,7 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.network.NetworkHooks;
 import net.weirdninja9.neo_prism.config.ModConfigHandler;
-import net.weirdninja9.neo_prism.init.ModEntities;
+import net.weirdninja9.neo_prism.init.NeoPrismEntities;
 
 public class CameraShakeEntity extends Entity {
     private static final EntityDataAccessor<Float> RADIUS = SynchedEntityData.defineId(CameraShakeEntity.class, EntityDataSerializers.FLOAT);
@@ -29,7 +29,7 @@ public class CameraShakeEntity extends Entity {
     }
 
     public CameraShakeEntity(Level level, Vec3 position, float radius, float magnitude, int duration, int fade_duration) {
-        super(ModEntities.CAMERA_SHAKE_ENTITY.get(), level);
+        super(NeoPrismEntities.CAMERA_SHAKE_ENTITY.get(), level);
         setRadius(radius);
         setMagnitude(magnitude);
         setDuration(duration);

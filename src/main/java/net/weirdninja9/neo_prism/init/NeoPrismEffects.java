@@ -9,7 +9,7 @@ import net.weirdninja9.neo_prism.NeoPrism;
 import net.weirdninja9.neo_prism.effects.FireWeaknessEffect;
 import net.weirdninja9.neo_prism.effects.ParalysisEffect;
 
-public class ModEffects {
+public class NeoPrismEffects {
     public static final DeferredRegister<MobEffect> EFFECTS;
     public static final RegistryObject<MobEffect> PARALYSIS;
     public static final RegistryObject<MobEffect> FIRE_WEAKNESS;
