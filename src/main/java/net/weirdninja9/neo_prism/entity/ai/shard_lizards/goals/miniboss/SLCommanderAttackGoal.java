@@ -246,9 +246,28 @@ public class SLCommanderAttackGoal extends Goal {
         if (attackType == ShardLizardCommander.SPIT_FIRE) {
             BlockPos home = commander.getHomePos();
             if (home != null && !commander.level().isClientSide) {
+                var flameParticle = commander.isSoulFirePhase() ? NeoPrismParticles.SOUL_FLAME.get() : NeoPrismParticles.FLAME.get();
+                if (commander.level() instanceof ServerLevel serverLevel) {
+                    serverLevel.sendParticles(
+                            flameParticle,
+                            commander.getX(), commander.getY() + (commander.getBbHeight() * 0.5d), commander.getZ(),
+                            300,
+                            commander.getBbWidth() * 0.6d, commander.getBbHeight() * 0.45d, commander.getBbWidth() * 0.6d,
+                            0.18d
+                    );
+                }
                 commander.getNavigation().stop();
                 commander.teleportTo(home.getX() + 0.5d, home.getY(), home.getZ() + 0.5d);
                 facingLocked = false;
+                if (commander.level() instanceof ServerLevel serverLevel) {
+                    serverLevel.sendParticles(
+                            flameParticle,
+                            commander.getX(), commander.getY() + (commander.getBbHeight() * 0.5d), commander.getZ(),
+                            300,
+                            commander.getBbWidth() * 0.6d, commander.getBbHeight() * 0.45d, commander.getBbWidth() * 0.6d,
+                            0.18d
+                    );
+                }
             }
         }
 

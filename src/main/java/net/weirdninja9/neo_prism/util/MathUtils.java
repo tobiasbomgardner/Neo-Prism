@@ -5,6 +5,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class MathUtils {
     public static final float TAU = 6.2831855f;
     public static final float PI = 3.1415927f;
@@ -77,5 +80,39 @@ public class MathUtils {
 
     public static float radAngle(float angle) {
         return angle * PI / 180;
+    }
+
+    /**
+     * Converts game ticks into seconds (20 ticks = 1.0 second).
+     */
+    public static float toSeconds(int ticks) {
+        return ticks / 20.0F;
+    }
+
+    /**
+     * Fans a forward vector out horizontally into {@code count} evenly spaced vectors.
+     * Ideal for multi-shot crossbows and shrapnel bursts.
+     */
+    public static List<Vec3> spreadVectors(Vec3 forward, int count, float totalSpreadDegrees) {
+        List<Vec3> directions = new ArrayList<>(count);
+        if (count <= 1) {
+            directions.add(forward.normalize());
+            return directions;
+        }
+        float step = totalSpreadDegrees / (count - 1);
+        float startAngle = -totalSpreadDegrees / 2.0F;
+        for (int i = 0; i < count; i++) {
+            directions.add(rotateYaw(forward, startAngle + (step * i)).normalize());
+        }
+        return directions;
+    }
+
+    /**
+     * Returns a normalized flat horizontal direction vector (y = 0) pointing from {@code from} toward {@code to}.
+     * Returns {@link Vec3#ZERO} if both positions share the same X and Z coordinates.
+     */
+    public static Vec3 getHorizontalDirection(Vec3 from, Vec3 to) {
+        Vec3 flatDiff = new Vec3(to.x - from.x, 0.0, to.z - from.z);
+        return flatDiff.lengthSqr() > 1.0E-7 ? flatDiff.normalize() : Vec3.ZERO;
     }
 }

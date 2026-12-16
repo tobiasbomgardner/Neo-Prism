@@ -36,7 +36,8 @@ public class NeoPrismItems {
     private static final List<String> NONCOLOR_ITEMS_WIP = List.of(
             "raw_lizard_meat","cooked_lizard_meat","lizard_scale","lizard_scale_helmet",
             "lizard_scale_chestplate","lizard_scale_leggings","lizard_scale_boots","lizard_tail_thwacker",
-            "lizard_teeth","lizard_claw","lizard_tail_part","corrupted_prisma_core_shard","corrupted_prisma_core"
+            "lizard_teeth","lizard_claw","lizard_tail_part","corrupted_shard_lizard_bone","corrupted_prisma_core_shard",
+            "corrupted_prisma_core"
     );
 
 
@@ -178,6 +179,7 @@ public class NeoPrismItems {
         ARMOR_TYPES.put("lizard_scale_boots", ArmorItem.Type.BOOTS);
     }
     private static void maxStackSize() {
+        MAX_STACK_SIZE.put("corrupted_shard_lizard_bone", 64);
         MAX_STACK_SIZE.put("corrupted_prisma_core_shard", 64);
         MAX_STACK_SIZE.put("corrupted_prisma_core", 1);
         MAX_STACK_SIZE.put("bread", 64);
@@ -270,6 +272,7 @@ public class NeoPrismItems {
         INT_ATTACK_DAMAGE_MODIFIERS.put("lizard_tail_thwacker", 3);
     }
     private static void itemRarities() {
+        ITEM_RARITIES.put("corrupted_shard_lizard_bone", Rarity.RARE);
         ITEM_RARITIES.put("corrupted_prisma_core_shard", Rarity.RARE);
         ITEM_RARITIES.put("corrupted_prisma_core", Rarity.RARE);
         ITEM_RARITIES.put("prismatic_gem", Rarity.EPIC);
@@ -766,6 +769,7 @@ public class NeoPrismItems {
             }
         }
         registerLizardTailSpike();
+        registerScalePlatedBuckler();
         registerPrismLighter();
     }
 
@@ -812,5 +816,10 @@ public class NeoPrismItems {
         RegistryObject<Item> obj = ITEMS.register("ancient_repstone_key", () -> new AncientRepstoneKeyItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC), 1));
         ALL.put("ancient_repstone_key", obj);
         SORTED_ORDER_WIP.add("ancient_repstone_key");
+    }
+    private static void registerScalePlatedBuckler() {
+        RegistryObject<Item> obj = ITEMS.register("scale_plated_buckler", () -> new ScalePlatedBucklerItem(new Item.Properties().durability(1450)));
+        ALL.put("scale_plated_buckler", obj);
+        SORTED_ORDER_WIP.add("scale_plated_buckler");
     }
 }

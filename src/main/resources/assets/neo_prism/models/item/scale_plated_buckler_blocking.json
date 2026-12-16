@@ -1,0 +1,25 @@
+{
+  "parent": "neo_prism:item/scale_plated_buckler_base",
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [-50.2, 3.31, -102.38],
+      "translation": [-5.75, 3.25, 4.75],
+      "scale": [0.5, 0.5, 0.5]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [-50.2, 3.31, 102.38],
+      "translation": [1.75, 3.25, 4.75],
+      "scale": [0.5, 0.5, 0.5]
+    },
+    "firstperson_righthand": {
+      "rotation": [-171, -91, -172],
+      "translation": [-3.25, -2.25, 8],
+      "scale": [0.5, 0.5, 0.5]
+    },
+    "firstperson_lefthand": {
+      "rotation": [-180, 91, -180],
+      "translation": [-2.25, -2.5, 8],
+      "scale": [0.5, 0.5, 0.5]
+    }
+  }
+}

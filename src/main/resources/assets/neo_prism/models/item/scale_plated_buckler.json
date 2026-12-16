@@ -1,0 +1,11 @@
+{
+  "parent": "neo_prism:item/scale_plated_buckler_base",
+  "overrides": [
+    {
+      "predicate": {
+        "blocking": 1
+      },
+      "model": "neo_prism:item/scale_plated_buckler_blocking"
+    }
+  ]
+}

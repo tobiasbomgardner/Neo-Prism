@@ -3,6 +3,8 @@ package net.weirdninja9.neo_prism;
 import com.mojang.logging.LogUtils;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.NoopRenderer;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -53,7 +55,15 @@ public class NeoPrism {
         MinecraftForge.EVENT_BUS.register(this);
     }
 
-    private void clientSetup(final FMLClientSetupEvent event) {}
+    private void clientSetup(final FMLClientSetupEvent event) {
+        event.enqueueWork(() -> {
+        ItemProperties.register(
+                NeoPrismItems.ALL.get("scale_plated_buckler").get(),
+                new ResourceLocation("minecraft", "blocking"),
+                (stack, level, entity, seed) ->
+                        entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F
+        );
+    });}
 
     private void complete(final FMLLoadCompleteEvent event) {}
 

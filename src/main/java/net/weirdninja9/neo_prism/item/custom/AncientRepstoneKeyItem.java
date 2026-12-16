@@ -19,9 +19,9 @@ public class AncientRepstoneKeyItem extends Item implements KeyItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltipComponents, TooltipFlag ssAdvanced) {
+    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltipComponents, TooltipFlag isAdvanced) {
         tooltipComponents.add(Component.translatable("tooltip.neo_prism.ancient_repstone_key").withStyle(ChatFormatting.DARK_GREEN));
-        super.appendHoverText(stack, level, tooltipComponents, ssAdvanced);
+        super.appendHoverText(stack, level, tooltipComponents, isAdvanced);
     }
 
     @Override

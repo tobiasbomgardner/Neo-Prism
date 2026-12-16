@@ -200,19 +200,6 @@ public class ShardLizardCommander extends IAnimatedMiniBoss implements IShardLiz
         vengeanceContributors.clear();
     }
 
-    @Nullable
-    public LivingEntity getTopVengeanceTarget(ServerLevel level) {
-        UUID bestId = null;
-        int highest = -1;
-        for (var entry : vengeanceContributors.entrySet()) {
-            if (entry.getValue() > highest && level.getEntity(entry.getKey()) instanceof LivingEntity living && living.isAlive()) {
-                highest = entry.getValue();
-                bestId = entry.getKey();
-            }
-        }
-        return bestId != null ? (LivingEntity) level.getEntity(bestId) : target();
-    }
-
     @Override
     public double getDamageCap() {
         return getCombatConfig().damageCap.get();
@@ -607,7 +594,7 @@ public class ShardLizardCommander extends IAnimatedMiniBoss implements IShardLiz
             } else if (!isSoulFirePhase()) {
                 triggeredSoulPhaseTransition = false;
             }
-        }
+        }//Phase 2 Transition Particles
         if (!level().isClientSide && isActive() && !isAttacking()) {
             if (getTarget() == null || !getTarget().isAlive()) {
                 if (!getInActiveRulesConfig().remainAwake.get()) {

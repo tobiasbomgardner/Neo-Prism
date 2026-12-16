@@ -29,4 +29,29 @@ public class TranslateUtils {
         if (i == -1) return descriptionId;
         return descriptionId.substring(i + 1);
     }
+
+    /**
+     * Builds a formatted tooltip translation component ("tooltip.neo_prism.<key>").
+     */
+    public static Component simpleTooltipText(String key, @Nullable ChatFormatting format, @Nullable Object... args) {
+        return simpleText(NeoPrism.MOD_ID, "tooltip.", "." + subDescriptionId(key), format, "", args);
+    }
+
+    /**
+     * Builds a formatted mob effect translation component ("effect.neo_prism.<key>").
+     */
+    public static Component simpleEffectText(String key, @Nullable ChatFormatting format) {
+        return simpleText(NeoPrism.MOD_ID, "effect.", "." + subDescriptionId(key), format, "");
+    }
+
+    /**
+     * Joins two components together with a formatted separator string between them.
+     */
+    public static MutableComponent mergeWithSeparator(Component first, String separator, Component second, @Nullable ChatFormatting sepColor) {
+        MutableComponent sepComp = Component.literal(separator);
+        if (sepColor != null) {
+            sepComp.withStyle(sepColor);
+        }
+        return first.copy().append(sepComp).append(second);
+    }
 }

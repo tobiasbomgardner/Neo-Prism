@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": {
+      "item": "neo_prism:lizard_scale"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "II#",
+    "#DI",
+    "II#"
+  ],
+  "result": {
+    "item": "neo_prism:scale_plated_buckler"
+  },
+  "show_notification": true
+}

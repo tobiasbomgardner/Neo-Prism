@@ -1,4 +1,6 @@
 {
   "replace": false,
-  "values": []
+  "values": [
+    "neo_prism:shard_lizard_commander"
+  ]
 }

@@ -158,6 +158,8 @@
   "item.neo_prism.ancient_repstone_key": "Ancient Repstone Key",
   "item.neo_prism.corrupted_prisma_core_shard": "Corrupted Prisma Core Shard",
   "item.neo_prism.corrupted_prisma_core": "Corrupted Prisma Core",
+  "item.neo_prism.corrupted_shard_lizard_bone": "Corrupted Shard Lizard Bone",
+  "item.neo_prism.scale_plated_buckler": "Scale-Plated Buckler",
 
 
   "_COMMENT": "BLOCKS",
@@ -250,6 +252,25 @@
 
   "_COMMENT": "TOOLTIPS",
   "tooltip.neo_prism.ancient_repstone_key": "Unlocks the Ancient Repstone Door Of Kings",
+
+  "tooltip.neo_prism.scale_plated_buckler.lore": "This shield was used by the Shard Lizards to progress into enemy lines while showing that they weren't invincible.",
+  "tooltip.neo_prism.scale_plated_buckler.ability1.name": "Light Guard",
+  "tooltip.neo_prism.scale_plated_buckler.ability1.desc": "Blocks 80% of melee damage and 100% of projectiles.",
+  "tooltip.neo_prism.scale_plated_buckler.ability2.name": "Scale Deflection: ",
+  "tooltip.neo_prism.scale_plated_buckler.deflect_proc": "chance to deflect projectiles without losing durability.",
+  "tooltip.neo_prism.scale_plated_buckler.kinship_title": "Scout Kinship: ",
+  "tooltip.neo_prism.scale_plated_buckler.kinship_desc": "Shard Lizard Scouts ignore you when wearing at least 2 pieces of Lizard Scale Armor.",
+
+  "tooltip.neo_prism.misc.cooldown": "Cooldown",
+  "tooltip.neo_prism.misc.passive_effects": "Passive Abilities",
+  "tooltip.neo_prism.misc.active_effects": "Active Abilities",
+  "tooltip.neo_prism.misc.hold_shift_prefix": "Hold",
+  "tooltip.neo_prism.misc.hold_shift_suffix": "for ability details",
+  "tooltip.neo_prism.misc.inflicts": "Inflicts",
+  "tooltip.neo_prism.misc.mode": "Mode",
+  "tooltip.neo_prism.control.right_click": "Right-Click",
+  "tooltip.neo_prism.control.shift_right_click": "Shift + Right-Click",
+  "tooltip.neo_prism.control.sneak": "Sneak",
 
   "_COMMENT": "CREATIVE TABS",
   "neo_prism.creativetabs.neo_prism_complete": "Neo Prism",
