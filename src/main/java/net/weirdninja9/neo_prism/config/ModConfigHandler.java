@@ -54,12 +54,12 @@ public class ModConfigHandler {
                 builder.push("Items");
                 builder.push("LizardTailSpike");
                 lTSIsSpikeConsumedOnUse = ConfigUtils.booleanConfigOption(builder, getTranslationKey("ItemLTSConsumedOnUse"), "Consumed On Use", true, "Whether the Lizard Tail Spike is consumed on use.", "Allowed Values: true, false", "Default: true");
-                lTSThrownProjectileVariant = ConfigUtils.intConfigOption(builder, getTranslationKey("ItemLTSThrownVariant"), "Thrown Variant", 1, 0, 1, "The variant of the projectile thrown by the Lizard Tail Spike.", "Allowed Range: 0 ~ 1", "Default: 1");
-                lTSThrownProjectileBaseDamage = ConfigUtils.doubleConfigOption(builder, getTranslationKey("ItemLTSThrownBaseDamage"), "Thrown Base Damage", 5.0d, 0.0d, MAX_DOUBLE, "The base damage of the thrown projectile.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 5.0");
+                lTSThrownProjectileVariant = ConfigUtils.intConfigOption(builder, getTranslationKey("ItemLTSThrownVariant"), "Thrown Variant", 1, 0, 1, "The variant of the projectile thrown by the Lizard Tail Spike.", "Default: 1");
+                lTSThrownProjectileBaseDamage = ConfigUtils.doubleConfigOption(builder, getTranslationKey("ItemLTSThrownBaseDamage"), "Thrown Base Damage", 5.0d, 0.0d, MAX_DOUBLE, "The base damage of the thrown projectile.", "Default: 5.0");
                 builder.pop();
                 builder.push("PrismLighter");
                 pLDurability = 0;
-                pLMaxDurability = ConfigUtils.intConfigOption(builder, getTranslationKey("ItemPrismLighterDurability"), "Prism Lighter Durability", 150, 1, MAX_INT, "The max durability of the Prism Lighter. Requires restart!", "Allowed Range 0.0 ~ " + MAX_INT, "Default: 150");
+                pLMaxDurability = ConfigUtils.intConfigOption(builder, getTranslationKey("ItemPrismLighterDurability"), "Prism Lighter Durability", 150, 1, MAX_INT, "The max durability of the Prism Lighter. Requires restart!", "Default: 150");
                 builder.pop();
                 builder.pop();
             }
@@ -99,7 +99,7 @@ public class ModConfigHandler {
                 public FallingBlock(final ForgeConfigSpec.Builder builder) {
                     builder.push("FallingBlock");
                     fallingBlocksSpawn = ConfigUtils.booleanConfigOption(builder, getTranslationKey("EntFallBloFallingBlocksSpawn"), "Falling Blocks Spawn", true, "Whether Falling Blocks should spawn.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: true");
-                    downwardBlockDetectionRange = ConfigUtils.intConfigOption(builder, getTranslationKey("EntFallBloBelowCheckRange"), "Below Check Range", 3, 1, 10, "Set the maximum range for downward block detection to determine the Y-axis position where the entity spawns", "Allowed Range: 1 ~ 10", "Default: 3");
+                    downwardBlockDetectionRange = ConfigUtils.intConfigOption(builder, getTranslationKey("EntFallBloBelowCheckRange"), "Below Check Range", 3, 1, 10, "Set the maximum range for downward block detection to determine the Y-axis position where the entity spawns", "Default: 3");
                     builder.pop();
                 }
             }
@@ -130,8 +130,8 @@ public class ModConfigHandler {
 
                     public ShardLizardTailSpike(final ForgeConfigSpec.Builder builder) {
                         builder.push("ShardLizardTailSpike");
-                        baseDamage = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobProjSLTSBaseDamage"), "Base Damage", 3.0d, 0.0d, MAX_DOUBLE, "The base damage of the projectile.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 3.0");
-                        paralysisApplicationChance = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobProjSLTSParalysisApplicationChance"), "Paralysis Application Chance", 0.35d, 0.0d, 1.0d, "The chance of a variant 0 projectile to apply the Paralysis effect.", "Allowed Range: 0.0 ~ 1.0", "Default: 0.35");
+                        baseDamage = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobProjSLTSBaseDamage"), "Base Damage", 3.0d, 0.0d, MAX_DOUBLE, "The base damage of the projectile.", "Default: 3.0");
+                        paralysisApplicationChance = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobProjSLTSParalysisApplicationChance"), "Paralysis Application Chance", 0.35d, 0.0d, 1.0d, "The chance of a variant 0 projectile to apply the Paralysis effect.", "Default: 0.35");
                         builder.pop();
                     }
                 }
@@ -165,12 +165,12 @@ public class ModConfigHandler {
 
                     public Scout(final ForgeConfigSpec.Builder builder) {
                         builder.push("Scout");
-                        hpMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizScoutHPMultiplier"), "SLScout HP Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Scout's Health multiplier.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 1.0");
-                        attackMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizScoutAttackMultiplier"), "SLScout Attack Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Scout's attack multiplier.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 1.0");
-                        damageCap = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizScoutDamageCap"), "SLScout Damage Cap", 20.0d, 0.0d, MAX_DOUBLE, "The max amount of damage the Shard Lizard Scout can take from 1 hit.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 20.0");
+                        hpMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizScoutHPMultiplier"), "SLScout HP Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Scout's Health multiplier.", "Default: 1.0");
+                        attackMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizScoutAttackMultiplier"), "SLScout Attack Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Scout's attack multiplier.", "Default: 1.0");
+                        damageCap = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizScoutDamageCap"), "SLScout Damage Cap", 20.0d, 0.0d, MAX_DOUBLE, "The max amount of damage the Shard Lizard Scout can take from 1 hit.", "Default: 20.0");
                         attackFullScaleSet = ConfigUtils.booleanConfigOption(builder, getTranslationKey("MobSharLizScoutLSAPlayers"), "SLScout Attacks Players With Full Lizard Scale Armor Equipped", false, "Whether the Shard Lizard Scout will attack players with a full set of Lizard Scale Armor equipped.", "Allowed Values: true, false", "Default: false");
                         alertWhenHurt = ConfigUtils.booleanConfigOption(builder, getTranslationKey("MobSharLizScoutAlertWhenHurt"), "SLScout Alerts Other Lizards When Hurt", true, "Whether the Shard Lizard Scout alerts all Shard Lizard mobs when hurt.", "Allowed Values: true, false", "Default: true");
-                        requiredShardCountForReward = ConfigUtils.intConfigOption(builder, getTranslationKey("MobSharLizScoutRewardMinimumShardRequirements"), "SLScout Reward Minimum Shard Requirements", 10, 1, MAX_INT, "The minimum amount of Shards the Shard Lizard Scout needs to reward a scale.", "Allowed Range 0.0 ~ " + MAX_INT, "Default: 10");
+                        requiredShardCountForReward = ConfigUtils.intConfigOption(builder, getTranslationKey("MobSharLizScoutRewardMinimumShardRequirements"), "SLScout Reward Minimum Shard Requirements", 10, 1, MAX_INT, "The minimum amount of Shards the Shard Lizard Scout needs to reward a scale.", "Default: 10");
                         builder.pop();
                     }
                 }
@@ -182,10 +182,10 @@ public class ModConfigHandler {
 
                     public Charger(final ForgeConfigSpec.Builder builder) {
                         builder.push("Charger");
-                        hpMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCharHPMultiplier"), "SLCharger HP Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Charger's Health multiplier.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 1.0");
-                        biteAttackMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCharBiteAttackMultiplier"), "SLCharger Bite Attack Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Charger's Bite attack damage multiplier.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 1.0");
-                        damageCap = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCharDamageCap"), "SLCharger Damage Cap", 20.0d, 0.0d, MAX_DOUBLE, "The max amount of damage the Shard Lizard Charger can take from 1 hit.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 20.0");
-                        dashAttackMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCharDashAttackMultiplier"), "SLCharger Dash Attack Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Charger's Dash attack damage multiplier.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 1.0");
+                        hpMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCharHPMultiplier"), "SLCharger HP Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Charger's Health multiplier.", "Default: 1.0");
+                        biteAttackMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCharBiteAttackMultiplier"), "SLCharger Bite Attack Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Charger's Bite attack damage multiplier.", "Default: 1.0");
+                        damageCap = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCharDamageCap"), "SLCharger Damage Cap", 20.0d, 0.0d, MAX_DOUBLE, "The max amount of damage the Shard Lizard Charger can take from 1 hit.", "Default: 20.0");
+                        dashAttackMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCharDashAttackMultiplier"), "SLCharger Dash Attack Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Charger's Dash attack damage multiplier.", "Default: 1.0");
                         builder.pop();
                     }
                 }
@@ -200,12 +200,12 @@ public class ModConfigHandler {
 
                     public Slasher(final ForgeConfigSpec.Builder builder) {
                         builder.push("Slasher");
-                        hpMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizSlaHPMultiplier"), "SLSlasher Hp Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Slasher's Health Multiplier.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 1.0");
-                        damageCap = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizSlaDamageCap"), "SLSlasher Damage Cap", 20.0d, 0.0d, MAX_DOUBLE, "The max amount of damage the Shard Lizard Slasher can take from 1 hit.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 20.0");
-                        rightSlashAttackMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizSlaRSAttackMultiplier"), "SLSlasher RS Attack Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Slasher's Right Slash attack damage multiplier.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 1.0");
-                        leftSlashAttackMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizSlaLSAttackMultiplier"), "SLSlasher LS Attack Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Slasher's Left Slash attack damage multiplier.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 1.0");
-                        slamSlashAttackMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizSlaSlamAttackMultiplier"), "SLSlasher Slam Attack Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Slasher's Slam Slash attack damage multiplier.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 1.0");
-                        comboAttackMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizSlaComboAttackMultiplier"), "SLSlasher Combo Attack Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Slasher's Combo attack damage multiplier.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 1.0");
+                        hpMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizSlaHPMultiplier"), "SLSlasher Hp Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Slasher's Health Multiplier.", "Default: 1.0");
+                        damageCap = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizSlaDamageCap"), "SLSlasher Damage Cap", 20.0d, 0.0d, MAX_DOUBLE, "The max amount of damage the Shard Lizard Slasher can take from 1 hit.", "Default: 20.0");
+                        rightSlashAttackMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizSlaRSAttackMultiplier"), "SLSlasher RS Attack Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Slasher's Right Slash attack damage multiplier.", "Default: 1.0");
+                        leftSlashAttackMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizSlaLSAttackMultiplier"), "SLSlasher LS Attack Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Slasher's Left Slash attack damage multiplier.", "Default: 1.0");
+                        slamSlashAttackMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizSlaSlamAttackMultiplier"), "SLSlasher Slam Attack Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Slasher's Slam Slash attack damage multiplier.", "Default: 1.0");
+                        comboAttackMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizSlaComboAttackMultiplier"), "SLSlasher Combo Attack Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Slasher's Combo attack damage multiplier.", "Default: 1.0");
                         comboLocked = ConfigUtils.booleanConfigOption(builder, getTranslationKey("MobSharLizSlaComboLocked"), "SLSlasher Combo Paralysis Lock", true, "Whether the Slasher's Combo should be locked behind it's target being under the Paralysis effect.", "Allowed Values: true, false", "Default: true");
                         builder.pop();
                     }
@@ -222,14 +222,14 @@ public class ModConfigHandler {
 
                     public Thrasher(final ForgeConfigSpec.Builder builder) {
                         builder.push("Thrasher");
-                        hpMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizThraHPMultiplier"), "SLThrasher Hp Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Thrasher's Health multiplier.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 1.0");
-                        damageCap = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizThraDamageCap"), "SLThrasher Damage Cap", 20.0d, 0.0d, MAX_DOUBLE, "The max amount of damage the Shard Lizard Thrasher can take from 1 hit.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 20.0");
-                        spinAttackMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizThraSpinAttackMultiplier"), "SLThrasher Spin Attack Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Thrasher's Spin attack damage multiplier.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 1.0");
-                        slamAttackMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizThraSlamAttackMultiplier"), "SLThrasher Slam Attack Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Thrasher's Slam attack damage multiplier.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 1.0");
-                        comboAttackMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizThraComboAttackMultiplier"), "SLThrasher Combo Attack Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Thrasher's Combo attack damage multiplier.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 1.0");
+                        hpMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizThraHPMultiplier"), "SLThrasher Hp Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Thrasher's Health multiplier.", "Default: 1.0");
+                        damageCap = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizThraDamageCap"), "SLThrasher Damage Cap", 20.0d, 0.0d, MAX_DOUBLE, "The max amount of damage the Shard Lizard Thrasher can take from 1 hit.", "Default: 20.0");
+                        spinAttackMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizThraSpinAttackMultiplier"), "SLThrasher Spin Attack Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Thrasher's Spin attack damage multiplier.", "Default: 1.0");
+                        slamAttackMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizThraSlamAttackMultiplier"), "SLThrasher Slam Attack Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Thrasher's Slam attack damage multiplier.", "Default: 1.0");
+                        comboAttackMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizThraComboAttackMultiplier"), "SLThrasher Combo Attack Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Thrasher's Combo attack damage multiplier.", "Default: 1.0");
                         comboAppliesParalysis = ConfigUtils.booleanConfigOption(builder, getTranslationKey("MobSharLizThraComboAppliesParalysis"), "SLThrasher Combo Applies Paralysis", true, "Whether the Thrasher's Combo attack applies Paralysis with last hit.", "Allowed Values: true, false", "Default: true");
-                        spinParalysisChance = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizThraSpinParalysisChance"), "SLThrasher Spin Paralysis Chance", 0.15d, 0.0d, MAX_DOUBLE, "The chance of Paralysis being applied with the Thrasher's Spin attack", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 0.10");
-                        slamParalysisChance = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizThraSlamParalysisChance"), "SLThrasher Slam Paralysis Chance", 0.10d, 0.0d, MAX_DOUBLE, "The chance of Paralysis being applied with the Thrasher's Slam attack.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 0.15");
+                        spinParalysisChance = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizThraSpinParalysisChance"), "SLThrasher Spin Paralysis Chance", 0.15d, 0.0d, MAX_DOUBLE, "The chance of Paralysis being applied with the Thrasher's Spin attack", "Default: 0.10");
+                        slamParalysisChance = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizThraSlamParalysisChance"), "SLThrasher Slam Paralysis Chance", 0.10d, 0.0d, MAX_DOUBLE, "The chance of Paralysis being applied with the Thrasher's Slam attack.", "Default: 0.15");
                         builder.pop();
                     }
                 }
@@ -240,9 +240,9 @@ public class ModConfigHandler {
 
                     public SpikeThrower(final ForgeConfigSpec.Builder builder) {
                         builder.push("SpikeThrower");
-                        hpMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizSpiThroHPMultiplier"), "SLSpikeThrower Hp Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Spike Thrower's Health multiplier.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 1.0");
-                        damageCap = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizSpiThroDamageCap"), "SLSpikeThrower Damage Cap", 20.0d, 0.0d, MAX_DOUBLE, "The max amount of damage the Shard Lizard Spike Thrower can take from 1 hit.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 20.0");
-                        attackMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizSpiThroAttackMultiplier"), "SLSpikeThrower Attack Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Spike Thrower's attack multiplier.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 1.0");
+                        hpMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizSpiThroHPMultiplier"), "SLSpikeThrower Hp Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Spike Thrower's Health multiplier.", "Default: 1.0");
+                        damageCap = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizSpiThroDamageCap"), "SLSpikeThrower Damage Cap", 20.0d, 0.0d, MAX_DOUBLE, "The max amount of damage the Shard Lizard Spike Thrower can take from 1 hit.", "Default: 20.0");
+                        attackMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizSpiThroAttackMultiplier"), "SLSpikeThrower Attack Multiplier", 1.0d, 0.0d, MAX_DOUBLE, "The Shard Lizard Spike Thrower's attack multiplier.", "Default: 1.0");
                         builder.pop();
                     }
 
@@ -265,7 +265,7 @@ public class ModConfigHandler {
                         public InActiveRules(final ForgeConfigSpec.Builder builder) {
                             builder.push("InActiveRules");
                             remainAwake = ConfigUtils.booleanConfigOption(builder, getTranslationKey("MobSharLizCommIARRemainAwake"), "SLCommander Remains Awake", false, "Whether the Commander should remain active once awakened.", "Allowed Values: true, false", "Default: false");
-                            wakeUpDistance = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommIARWakeRange"), "SLCommander Wakeup Range", 20.0d, 1.0d, MAX_DOUBLE, "How close a eligible target must be to awaken the Commander.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 20.0");
+                            wakeUpDistance = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommIARWakeRange"), "SLCommander Wakeup Range", 20.0d, 1.0d, MAX_DOUBLE, "How close a eligible target must be to awaken the Commander.", "Default: 20.0");
                             builder.pop();
                         }
                     }
@@ -288,20 +288,20 @@ public class ModConfigHandler {
 
                         public Combat(final ForgeConfigSpec.Builder builder) {
                             builder.push("Combat");
-                            hpMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommCombHPMultiplier"), "SLCommander's HP multiplier", 1.0, 0.0, MAX_DOUBLE, "The Shard Lizard Commander's Health multiplier.", "Allowed Range: 1.0 ~ " + MAX_DOUBLE, "Default: 1.0");
-                            damageCap = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommCombDamageCap"), "SLCommander Damage Cap", 20.0d, 0.0d, MAX_DOUBLE, "The max amount of damage the Shard Lizard Commander can take from 1 hit.", "Allowed Range 0.0 ~ " + MAX_DOUBLE, "Default: 20.0");
-                            biteMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommCombBiteMultiplier"), "SLCommander Bite Attack Multiplier", 1.0, 0.0, MAX_DOUBLE, "The Shard Lizard Commander's Bite attack damage multiplier.", "Allowed Range: 1.0 ~ " + MAX_DOUBLE, "Default: 1.0");
-                            whipMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommCombWhipMultiplier"), "SLCommander Whip Attack Multiplier", 1.0, 0.0, MAX_DOUBLE, "The Shard Lizard Commander's Whip attack damage multiplier.", "Allowed Range: 1.0 ~ " + MAX_DOUBLE, "Default: 1.0");
-                            heavySlashMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommCombHeavySlashMultiplier"), "SLCommander Heavy Slash Attack Multiplier", 1.0, 0.0, MAX_DOUBLE, "The Shard Lizard Commander's Heavy Slash attack damage multiplier.", "Allowed Range: 1.0 ~ " + MAX_DOUBLE, "Default: 1.0");
-                            doubleWhipMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommCombDoubleWhipMultiplier"), "SLCommander Double Whip Attack Multiplier", 1.0, 0.0, MAX_DOUBLE, "The Shard Lizard Commander's Double Whip attack damage multiplier.", "Allowed Range: 1.0 ~ " + MAX_DOUBLE, "Default: 1.0");
-                            heavySlashesMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommCombHeavySlashesMultiplier"), "SLCommander Heavy Slashes Attack Multiplier", 1.0, 0.0, MAX_DOUBLE, "The Shard Lizard Commander's Heavy Slashes attack damage multiplier.", "Allowed Range: 1.0 ~ " + MAX_DOUBLE, "Default: 1.0");
-                            heavySlashesWithSlamMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommCombHeavySlashesWSlamMultiplier"), "SLCommander Heavy Slashes With Slam Attack Multiplier", 1.0, 0.0, MAX_DOUBLE, "The Shard Lizard Commander's Heavy Slashes with Slam attack damage multiplier.", "Allowed Range: 1.0 ~ " + MAX_DOUBLE, "Default: 1.0");
-                            threeComboMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommCombThreeComboMultiplier"), "SLCommander Three Strike Combo Attack Multiplier", 1.0, 0.0, MAX_DOUBLE, "The Shard Lizard Commander's Three Strike Combo attack damage Multiplier.", "Allowed Range: 1.0 ~ " + MAX_DOUBLE, "Default: 1.0");
-                            doubleWhipHeavySlashesWithSlamMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommCombDWHSWSCMultiplier"), "SLCommander DWHSWSC Attack Multiplier", 1.0, 0.0, MAX_DOUBLE, "The Shard Lizard Commander's Double Whip + Heavy Slashes With Slam Combo attack damage multiplier.", "Allowed Range: 1.0 ~ " + MAX_DOUBLE, "Default: 1.0");
+                            hpMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommCombHPMultiplier"), "SLCommander's HP multiplier", 1.0, 0.0, MAX_DOUBLE, "The Shard Lizard Commander's Health multiplier.", "Default: 1.0");
+                            damageCap = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommCombDamageCap"), "SLCommander Damage Cap", 20.0d, 0.0d, MAX_DOUBLE, "The max amount of damage the Shard Lizard Commander can take from 1 hit.", "Default: 20.0");
+                            biteMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommCombBiteMultiplier"), "SLCommander Bite Attack Multiplier", 1.0, 0.0, MAX_DOUBLE, "The Shard Lizard Commander's Bite attack damage multiplier.", "Default: 1.0");
+                            whipMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommCombWhipMultiplier"), "SLCommander Whip Attack Multiplier", 1.0, 0.0, MAX_DOUBLE, "The Shard Lizard Commander's Whip attack damage multiplier.", "Default: 1.0");
+                            heavySlashMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommCombHeavySlashMultiplier"), "SLCommander Heavy Slash Attack Multiplier", 1.0, 0.0, MAX_DOUBLE, "The Shard Lizard Commander's Heavy Slash attack damage multiplier.", "Default: 1.0");
+                            doubleWhipMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommCombDoubleWhipMultiplier"), "SLCommander Double Whip Attack Multiplier", 1.0, 0.0, MAX_DOUBLE, "The Shard Lizard Commander's Double Whip attack damage multiplier.", "Default: 1.0");
+                            heavySlashesMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommCombHeavySlashesMultiplier"), "SLCommander Heavy Slashes Attack Multiplier", 1.0, 0.0, MAX_DOUBLE, "The Shard Lizard Commander's Heavy Slashes attack damage multiplier.", "Default: 1.0");
+                            heavySlashesWithSlamMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommCombHeavySlashesWSlamMultiplier"), "SLCommander Heavy Slashes With Slam Attack Multiplier", 1.0, 0.0, MAX_DOUBLE, "The Shard Lizard Commander's Heavy Slashes with Slam attack damage multiplier.", "Default: 1.0");
+                            threeComboMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommCombThreeComboMultiplier"), "SLCommander Three Strike Combo Attack Multiplier", 1.0, 0.0, MAX_DOUBLE, "The Shard Lizard Commander's Three Strike Combo attack damage Multiplier.", "Default: 1.0");
+                            doubleWhipHeavySlashesWithSlamMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommCombDWHSWSCMultiplier"), "SLCommander DWHSWSC Attack Multiplier", 1.0, 0.0, MAX_DOUBLE, "The Shard Lizard Commander's Double Whip + Heavy Slashes With Slam Combo attack damage multiplier.", "Default: 1.0");
                             stunRoarDamages = ConfigUtils.booleanConfigOption(builder, getTranslationKey("MobSharLizCommCombStunRoarDealsDamage"), "SLCommander Stun Roar Deals Damage", false, "Whether the Shard Lizard Commander's Stun Roar should deal damage in addition to pushing you away and giving you Paralysis.", "Allowed Values: true, false", "Default: false");
-                            stunRoarDamageMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommCombStunRoarMultiplier"), "SLCommander Stun Roar Attack Multiplier", 1.0, 0.0, MAX_DOUBLE, "If the previous option is set to 'true' this is used. The Shard Lizard Commander's Stun Roar attack damage multiplier.", "Allowed Range: 1.0 ~ " + MAX_DOUBLE, "Default: 1.0");
-                            spitFireDamageMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommCombSpitFireMultiplier"), "SLCommander Spit Fire Attack Multiplier", 1.0, 0.0, MAX_DOUBLE, "The Shard Lizard Commander's Spit Fire attack damage multiplier.", "Allowed Range: 1.0 ~ " + MAX_DOUBLE, "Default: 1.0");
-                            summonAmount = ConfigUtils.intConfigOption(builder, getTranslationKey("MobShardLizCommCombSummonAmount"), "SLCommander Summon Amount", 4, 1, MAX_INT, "How many Shard Lizards to the Commander can spawn when using the Summon attack.", "Allowed Range: 1 ~ " + MAX_INT, "Default: 4");
+                            stunRoarDamageMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommCombStunRoarMultiplier"), "SLCommander Stun Roar Attack Multiplier", 1.0, 0.0, MAX_DOUBLE, "If the previous option is set to 'true' this is used. The Shard Lizard Commander's Stun Roar attack damage multiplier.", "Default: 1.0");
+                            spitFireDamageMultiplier = ConfigUtils.doubleConfigOption(builder, getTranslationKey("MobSharLizCommCombSpitFireMultiplier"), "SLCommander Spit Fire Attack Multiplier", 1.0, 0.0, MAX_DOUBLE, "The Shard Lizard Commander's Spit Fire attack damage multiplier.", "Default: 1.0");
+                            summonAmount = ConfigUtils.intConfigOption(builder, getTranslationKey("MobShardLizCommCombSummonAmount"), "SLCommander Summon Amount", 4, 1, MAX_INT, "How many Shard Lizards to the Commander can spawn when using the Summon attack.", "Default: 4");
                             vengeance = new VENGEANCE(builder);
                             builder.pop();
                         }
@@ -313,7 +313,7 @@ public class ModConfigHandler {
                             public VENGEANCE(final ForgeConfigSpec.Builder builder) {
                                 builder.push("VENGEANCE");
                                 isLocked = ConfigUtils.booleanConfigOption(builder, getTranslationKey("MobSharLizCommCombVENGHPLocked"), "SLCommander VENGEANCE Locked Behind 50% HP", false, "Whether VENGEANCE should be locked behind 50% hp.", "Allowed Values: true, false", "Default: false");
-                                vengeanceFireMark = ConfigUtils.intConfigOption(builder, getTranslationKey("MobSharLizCommCombVENGFireValue"), "SLCommander VENGEANCE Fire Value", 10, 1, 100, "The VENGEANCE METER value to use VENGEANCE at. The VENGEANCE METER goes up 1 everytime the Commander takes damage, or 2 when that damage is ranged. Is goes down by 1 everytime the Commander successfully lands a hit.", "Allowed Range: 0 ~ " + MAX_INT, "Default: 10");
+                                vengeanceFireMark = ConfigUtils.intConfigOption(builder, getTranslationKey("MobSharLizCommCombVENGFireValue"), "SLCommander VENGEANCE Fire Value", 10, 1, 100, "The VENGEANCE METER value to use VENGEANCE at. The VENGEANCE METER goes up 1 everytime the Commander takes damage, or 2 when that damage is ranged. Is goes down by 1 everytime the Commander successfully lands a hit.", "Default: 10");
                                 builder.pop();
                             }
                         }
